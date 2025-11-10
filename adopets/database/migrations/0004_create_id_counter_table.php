@@ -12,11 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('id_counter', function (Blueprint $table) {
+            $table->id();
             $table->string('table_name');
             $table->char('year_suffix', 2);
             $table->integer('last_number');
 
-            $table->primary(['table_name', 'year_suffix']);
+            $table->unique(['table_name', 'year_suffix']);
         });
     }
 
