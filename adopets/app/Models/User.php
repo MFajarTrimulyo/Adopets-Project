@@ -23,6 +23,13 @@ class User extends Authenticatable
     public $incrementing = false;
     protected $keyType = 'char';
     protected $primaryKey = 'id_user';
+
+    // Definisikan prefix untuk tabel ini
+    public function getCustomIdPrefix(): string
+    {
+        return 'USR';
+    }
+
     protected $fillable = [
         'name',
         'email',
@@ -66,11 +73,5 @@ class User extends Authenticatable
 
     public function reports(){
         return $this->hasMany(Report::class, 'fk_user');
-    }
-
-    // Definisikan prefix untuk tabel ini
-    public function getCustomIdPrefix(): string
-    {
-        return 'USR';
     }
 }
