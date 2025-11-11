@@ -1,47 +1,61 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | PetLovers</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-white-100">
+    <div class="flex min-h-screen">
+        <!-- Kiri: Form login -->
+        <div class="w-full md:w-1/2 flex justify-center items-center bg--100 p-6">
+            <div class="bg-white shadow-lg rounded-3xl p-6 w-full max-w-md">
+                <!-- Foto profil -->
+                <div class="flex justify-center mb-4">
+                    <img src="{{ asset('images/profile-placeholder.png') }}" alt="Profile" class="w-20 h-20 rounded-full shadow-md">
+                </div>
+                <!-- Judul -->
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Login</h2>
+                <!-- Form login -->
+                <form method="POST" action="{{ route('login') }}">
+                    @csrf
+                    <div class="mb-4 text-left">
+                        <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                        <input id="email" type="email" name="email" required autofocus
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-gray-400 focus:outline-none">
+                    </div>
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+                    <div class="mb-6 text-left">
+                        <label for="password" class="block text-gray-700 font-medium mb-2">Password</label>
+                        <input id="password" type="password" name="password" required
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-gray-400 focus:outline-none">
+                    </div>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                    <button type="submit"
+                            class="w-full bg-gray-800 hover:bg-gray-700 text-white font-semibold py-2 rounded-lg transition">
+                        Masuk
+                    </button>
+                </form>
+
+                <!-- Link bawah -->
+                <p class="text-sm text-gray-500 mt-6 text-center">
+                    Lupa password?
+                    <a href="{{ route('password.request') }}" class="text-gray-700 font-medium hover:underline">Klik di sini</a>
+                </p>
+            </div>
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <!-- Kanan: AREA BIRU -->
+        <div class="hidden md:flex w-1/2 text-white justify-center items-center flex-col p-12 overflow-hidden" style="background: linear-gradient(135deg, #6F716E, #3D403B); border-radius: 220px 0 0 220px;">
+            <h1 class="text-5xl font-bold mb-4">Hallo,PetLovers!</h1>
+            <p class="text-lg mb-6">Belum punya akun?Daftar sekarang dan<br>temukan sahabat barumu di Adopets!</p>
+            <a href="{{ route('register') }}"
+               class="border border-white text-white px-6 py-2 rounded-full hover:bg-white hover:text-indigo-600 transition-all duration-300">
+                Daftar Sekarang
+            </a>
         </div>
+    </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
-            </label>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+</body>
+</html>
