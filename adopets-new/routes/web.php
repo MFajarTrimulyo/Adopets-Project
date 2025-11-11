@@ -13,7 +13,7 @@ Route::prefix('admin')->group(function (){
 
 // Halaman utama
 Route::get('/', function () {
-    return redirect('/login');
+    return redirect('/home');
 });
 
 // LOGIN
