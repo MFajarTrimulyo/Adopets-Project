@@ -1,9 +1,15 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-use Illuminate\Http\Request; 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+
+// Halaman Admin
+Route::prefix('admin')->group(function (){
+    Route::get('/dashboard', [AdminController::class, 'dashboard']);
+});
 
 // Halaman utama
 Route::get('/', function () {
