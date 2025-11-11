@@ -18,7 +18,7 @@
                 <!-- Judul -->
                 <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Login</h2>
                 <!-- Form login -->
-                <form method="POST" action="{{ route('login') }}">
+                <form method="POST" action="{{-- route('login') --}}">
                     @csrf
                     <div class="mb-4 text-left">
                         <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
@@ -41,7 +41,7 @@
                 <!-- Link bawah -->
                 <p class="text-sm text-gray-500 mt-6 text-center">
                     Lupa password?
-                    <a href="{{ route('password.request') }}" class="text-gray-700 font-medium hover:underline">Klik di sini</a>
+                    <a href="{{-- route('password.request') --}}" class="text-gray-700 font-medium hover:underline">Klik di sini</a>
                 </p>
             </div>
         </div>
@@ -50,7 +50,7 @@
         <div class="hidden md:flex w-1/2 text-white justify-center items-center flex-col p-12 overflow-hidden" style="background: linear-gradient(135deg, #6F716E, #3D403B); border-radius: 220px 0 0 220px;">
             <h1 class="text-5xl font-bold mb-4">Hallo,PetLovers!</h1>
             <p class="text-lg mb-6">Belum punya akun?Daftar sekarang dan<br>temukan sahabat barumu di Adopets!</p>
-            <a href="{{ route('register') }}"
+            <a href="{{-- route('register') --}}"
                class="border border-white text-white px-6 py-2 rounded-full hover:bg-white hover:text-indigo-600 transition-all duration-300">
                 Daftar Sekarang
             </a>
