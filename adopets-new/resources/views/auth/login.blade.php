@@ -50,7 +50,7 @@
         <div class="hidden md:flex w-1/2 text-white justify-center items-center flex-col p-12 overflow-hidden" style="background: linear-gradient(135deg, #6F716E, #3D403B); border-radius: 220px 0 0 220px;">
             <h1 class="text-5xl font-bold mb-4">Hallo,PetLovers!</h1>
             <p class="text-lg mb-6">Belum punya akun?Daftar sekarang dan<br>temukan sahabat barumu di Adopets!</p>
-            <a href="{{-- route('register') --}}"
+            <a href="{{route('register')}}"
                class="border border-white text-white px-6 py-2 rounded-full hover:bg-white hover:text-indigo-600 transition-all duration-300">
                 Daftar Sekarang
             </a>

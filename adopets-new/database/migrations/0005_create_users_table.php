@@ -16,12 +16,11 @@ return new class extends Migration
             $table->char('id_user', 10)->primary();
             $table->string('name');
             $table->string('email')->unique();
-            $table->string('username')->unique();
+            $table->string('username')->unique()->nullable(); // tambahkan nullable
             $table->string('password');
-            $table->char('telp_number');
-            $table->text('address');
-            $table->foreignId('fk_role');
-            $table->rememberToken();
+            $table->char('telp_number')->nullable();
+            $table->text('address')->nullable();
+            $table->foreignId('fk_role')->default(2);
             $table->timestamps();
 
             $table->foreign('fk_role')->references('id_role')->on('roles')->onDelete('cascade');
