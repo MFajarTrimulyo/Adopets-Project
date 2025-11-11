@@ -25,20 +25,16 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $request->validate([
+            'username' => 'required|string|max:255',
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:6|confirmed',
+            'password' => 'required|min:9|confirmed',
         ]);
 
-        // Generate id_user otomatis misal: USR001
-        $lastUser = User::orderBy('id_user', 'desc')->first();
-        $newId = $lastUser ? 'USR' . str_pad(((int)substr($lastUser->id_user, 3)) + 1, 3, '0', STR_PAD_LEFT) : 'USR001';
-
         User::create([
-            'id_user' => $newId,
-            'name' => $request->name,
+            'username' => $request->username,
             'email' => $request->email,
-            'username' => $request->name,
+            'name' => $request->name, // Nanti Di ganti ini
             'password' => Hash::make($request->password),
             'telp_number' => '-',
             'address' => '-',
@@ -51,10 +47,18 @@ class AuthController extends Controller
     // Proses login
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email' => 'required|email',
+        $request->validate([
+            'login' => 'required|string',
             'password' => 'required',
         ]);
+
+        $loginInput = $request->input('login');
+        $fieldType = filter_var($loginInput, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+
+        $credentials = [
+            $fieldType => $loginInput,
+            'password' => $request->input('password')
+        ];
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
@@ -62,8 +66,8 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'Email atau password salah.',
-        ]);
+            'login' => 'Gagal untuk login. Coba lagi!',
+        ])->onlyInput('login');
     }
 
     // Halaman home setelah login
