@@ -11,20 +11,19 @@
 
 </head>
 <body class="bg-gray-100">
-    <div class="min-h-screen">
-        <nav class="bg-white shadow-sm p-4 flex items-center justify-between relative z-20">
-
+    <div class="flex flex-col min-h-screen">
+        <nav class="bg-white shadow-sm p-4 flex items-center justify-between relative z-20 font-fredoka">
             <!-- Dropdown -->
             <div class="flex items-center space-x-4">
                 <!-- Logo & Nama -->
                 <div class="relative">
                     <button id="dropdown-toggle" class="flex items-center space-x-2 focus:outline-none">
                         <!-- Logo -->
-                        <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                        <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-lg">
                             A
                         </div>
                         <!-- Nama Website -->
-                        <span class="text-xl font-bold text-gray-800">AdoPets</span>
+                        <span class="text-xl font-semibold text-gray-800">AdoPets</span>
                         <!-- Ikon Panah Dropdown-->
                         <i class="fa-solid fa-chevron-down fa-sm text-gray-500"></i>
                     </button>
@@ -71,17 +70,21 @@
 
             <!-- Notifikasi -->
             <div>
-                <button class="relative p-1 text-gray-500 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-full">
+                <div class="relative p-1 text-gray-500 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-full">
                     <i class="fa-regular fa-bell fa-xl"></i>
                     <span class="absolute top-[5px] right-[5px] inline-flex items-center justify-center p-1 text-red-100 bg-red-500 rounded-full"></span>
-                </button>
+                </div>
             </div>
         </nav>
 
         <!--  MAIN CONTENT  -->
-        <main class="p-6">
+        <main class="flex-1 p-6">
             @yield('content')
         </main>
+
+        <footer class="p-6 text-center text-sm text-gray-500 border-t border-gray-200">
+            Copyright &copy; {{ date('Y') }} AdoPets. All Rights Reserved.
+        </footer>
     </div>
 
     <!-- Script jQuery untuk Dropdown -->
