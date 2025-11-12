@@ -17,19 +17,19 @@
         </div>
 
         <ul class="hidden md:flex text-right gap-6 text-sm font-medium">
-            <li><a href="#" class="bg-gray-800 hover:bg-gray-500 text-white rounded-full px-4 py-1">Home</a></li>
-            <li><a href="#" class="hover:text-gray-600">Tentang kami</a></li>
+            <li><a href="{{ route('home') }}" class="bg-gray-800 hover:bg-gray-500 text-white rounded-full px-4 py-1">Home</a></li>
+            <li><a href="{{ route('about.us') }}" class="hover:text-gray-600">Tentang kami</a></li>
             <li><a href="#" class="hover:text-gray-600">Daftar hewan</a></li>
             <li><a href="#" class="hover:text-gray-600">Pelaporan</a></li>
             <li><a href="#" class="hover:text-gray-600">Informasi</a></li>
         </ul>
         <div class="flex gap-3">
-            <a href="{{ route('login') }}" 
+            <a href="{{ route('login') }}"
             id="loginBtn"
             class="px-4 py-1 rounded-full border text-sm bg-white text-gray-800 transition-colors duration-300">
                 Log in
             </a>
-            <a href="{{ route('register') }}" 
+            <a href="{{ route('register') }}"
             id="signupBtn"
             class="px-4 py-1 rounded-full border text-sm bg-gray-800 text-white transition-colors duration-300 hover:bg-gray-700">
                 Sign up

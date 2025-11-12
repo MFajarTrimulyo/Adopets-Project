@@ -69,10 +69,10 @@ class AuthController extends Controller
             'login' => 'Gagal untuk login. Coba lagi!',
         ])->onlyInput('login');
     }
-
-    // Halaman home setelah login
+// Halaman home setelah login
     public function home()
     {
         return view('home');
     }
+
 }
