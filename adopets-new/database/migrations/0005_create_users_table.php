@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->char('id_user', 10)->primary();
-            $table->string('photo_profile');
+            $table->string('photo_profile')->nullable();
             $table->string('name');
             $table->string('email')->unique();
             $table->string('username')->unique()->nullable(); // tambahkan nullable
