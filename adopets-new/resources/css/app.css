@@ -1,7 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,300..700&display=swap');
 @import 'tailwindcss';
-
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -14,4 +12,24 @@
 
     --font-zain: 'Zain', 'sans-serif';
     --font-fredoka: 'Fredoka', 'sans-serif';
+}
+
+/* Datatables Styles */
+@import 'datatables.net-dt/css/dataTables.dataTables.css';
+
+.dt-search label,
+.dt-search input,
+.dt-info,
+.dt-input,
+.dt-paging {
+    font-size: 0.875rem; /* text-sm */
+    line-height: 1.25rem;
+}
+
+.dt-search {
+    margin-bottom: 0.75rem; /* mb-3 */
+}
+
+.dt-column-title {
+    font-weight: 500; /* This is font-light */
 }

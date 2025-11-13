@@ -44,14 +44,13 @@
             <div class="grid grid-cols-1 gap-1 w-auto p-4 text-black bg-white shadow-sm rounded">
                 <div class="flex justify-between col-span-3">
                     <label class="mb-4 text-xl font-medium">Tabel Adopsi</label>
-                    <a href="" class="flex w-auto h-8 px-4  border border-gray-500 rounded justify-content-center items-center">
-                        {{-- <i class="fa fa-list" aria-hidden="true"></i> --}}
+                    <a href="{{ route('admin.adoption-data') }}" class="flex w-auto h-8 px-4  border border-gray-500 rounded justify-content-center items-center">
                         <span class="text-sm">See All</span>
                     </a>
                 </div>
-                <table class="table-fixed w-full">
+                <table class="dashboard-data-tables table-fixed w-full">
                     <thead>
-                        <tr class="border-y border-gray-300 text-gray-500 text-left">
+                        <tr class="text-gray-500">
                             <th class="text-sm py-2 font-medium">User</th>
                             <th class="text-sm py-2 font-medium">Nama Hewan</th>
                             <th class="text-sm py-2 font-medium">Status</th>
@@ -62,21 +61,7 @@
                             <td class="text-sm py-4 font-medium">Budi</td>
                             <td class="text-sm py-4 font-medium">Kucing</td>
                             <td class="text-sm py-4 font-medium">
-                                <span class="py-2 px-4 bg-green-300 text-green-700 rounded-full">Pending</span>
-                                </td>
-                        </tr>
-                        <tr class="border-y border-gray-300 font-light">
-                            <td class="text-sm py-4 font-medium">Budi</td>
-                            <td class="text-sm py-4 font-medium">Kucing</td>
-                            <td class="text-sm py-4 font-medium">
-                                <span class="py-2 px-4 bg-green-300 text-green-700 rounded-full">Pending</span>
-                                </td>
-                        </tr>
-                        <tr class="border-y border-gray-300 font-light">
-                            <td class="text-sm py-4 font-medium">Budi</td>
-                            <td class="text-sm py-4 font-medium">Kucing</td>
-                            <td class="text-sm py-4 font-medium">
-                                <span class="py-2 px-4 bg-green-300 text-green-700 rounded-full">Pending</span>
+                                <span class="py-1 px-4 bg-green-300 text-green-700 rounded-full">Pending</span>
                                 </td>
                         </tr>
                     </tbody>
@@ -85,14 +70,13 @@
             <div class="grid grid-cols-1 gap-1 w-auto p-4 text-black bg-white shadow-sm rounded">
                 <div class="flex justify-between col-span-3">
                     <label class="mb-4 text-xl font-medium">Tabel Laporan</label>
-                    <a href="" class="flex w-auto h-8 px-4  border border-gray-500 rounded justify-content-center items-center">
-                        {{-- <i class="fa fa-list" aria-hidden="true"></i> --}}
+                    <a href="{{ route('admin.report-data') }}" class="flex w-auto h-8 px-4  border border-gray-500 rounded justify-content-center items-center">
                         <span class="text-sm">See All</span>
                     </a>
                 </div>
-                <table class="table-fixed w-full">
+                <table class="dashboard-data-tables table-fixed w-full">
                     <thead>
-                        <tr class="border-y border-gray-300 text-gray-500 text-left">
+                        <tr class="text-gray-500">
                             <th class="text-sm py-2 font-medium">Photo</th>
                             <th class="text-sm py-2 font-medium">User</th>
                             <th class="text-sm py-2 font-medium">Jenis Hewan</th>
@@ -101,31 +85,13 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="border-y border-gray-300 font-light">
+                        <tr>
                             <td class="text-sm py-4 font-medium"><img src="" alt=""></td>
                             <td class="text-sm py-4 font-medium">Budi</td>
                             <td class="text-sm py-4 font-medium">Kucing</td>
                             <td class="text-sm py-4 font-medium">Malang</td>
                             <td class="text-sm py-4 font-medium">
-                                <span class="py-2 px-4 bg-green-300 text-green-700 rounded-full">Pending</span>
-                                </td>
-                        </tr>
-                        <tr class="border-y border-gray-300 font-light">
-                            <td class="text-sm py-4 font-medium"><img src="" alt=""></td>
-                            <td class="text-sm py-4 font-medium">Budi</td>
-                            <td class="text-sm py-4 font-medium">Kucing</td>
-                            <td class="text-sm py-4 font-medium">Malang</td>
-                            <td class="text-sm py-4 font-medium">
-                                <span class="py-2 px-4 bg-green-300 text-green-700 rounded-full">Pending</span>
-                                </td>
-                        </tr>
-                        <tr class="border-y border-gray-300 font-light">
-                            <td class="text-sm py-4 font-medium"><img src="" alt=""></td>
-                            <td class="text-sm py-4 font-medium">Budi</td>
-                            <td class="text-sm py-4 font-medium">Kucing</td>
-                            <td class="text-sm py-4 font-medium">Malang</td>
-                            <td class="text-sm py-4 font-medium">
-                                <span class="py-2 px-4 bg-green-300 text-green-700 rounded-full">Pending</span>
+                                <span class="py-1 px-4 bg-green-300 text-green-700 rounded-full">Pending</span>
                                 </td>
                         </tr>
                     </tbody>
