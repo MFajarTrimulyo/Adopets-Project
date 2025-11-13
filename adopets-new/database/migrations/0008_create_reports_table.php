@@ -15,11 +15,12 @@ return new class extends Migration
     {
         Schema::create('reports', function (Blueprint $table) {
             $table->char('id_report', 10)->primary();
+            $table->string('photo');
             $table->char('fk_user_id');
             $table->foreignId('fk_animal_type');
             $table->decimal('location', 11, 8);
-            $table->string('photo');
             $table->foreignId('fk_status');
+            $table->text('information');
             $table->timestamps();
 
             $table->foreign('fk_user_id')->references('id_user')->on('users')->onDelete('cascade');

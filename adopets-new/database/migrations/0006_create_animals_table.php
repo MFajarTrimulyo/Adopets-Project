@@ -14,6 +14,7 @@ return new class extends Migration
     {
         Schema::create('animals', function (Blueprint $table) {
             $table->char('id_animal', 10)->primary();
+            $table->string('foto');
             $table->string('name');
             $table->foreignId('fk_animal_type');
             $table->string('race');
