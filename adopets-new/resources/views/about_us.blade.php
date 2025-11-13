@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us - AdoPets</title>
-  @vite(['resources/css/app.css', 'resources/js/app.js'])
+  @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/user.js'])
 </head>
 
 <body class="bg-white text-gray-800 overflow-y-auto">
@@ -26,10 +26,12 @@
 
     <div class="flex gap-3">
       <a href="{{ route('login') }}"
+         id="loginBtn"
          class="px-4 py-1 rounded-full border text-sm bg-white text-gray-800 transition-colors duration-300">
         Log in
       </a>
       <a href="{{ route('register') }}"
+         id="signupBtn"
          class="px-4 py-1 rounded-full border text-sm bg-gray-800 text-white transition-colors duration-300 hover:bg-gray-700">
         Sign up
       </a>
@@ -105,7 +107,7 @@
 
     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 justify-items-center px-8">
       <img src="/images/founder1.jpg" class="w-56 h-65 object-cover rounded-lg shadow-lg">
-      <img src="/images/founder2.jpg" class="w-56 h-65 object-cover rounded-lg shadow-lg">
+      <img src="/images/founder2.jpeg" class="w-56 h-65 object-cover rounded-lg shadow-lg">
       <img src="/images/founder3.jpg" class="w-56 h-65 object-cover rounded-lg shadow-lg">
       <img src="/images/founder4.jpg" class="w-56 h-65 object-cover rounded-lg shadow-lg">
     </div>

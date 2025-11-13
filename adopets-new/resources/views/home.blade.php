@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - AdoPets</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/user.js'])
 </head>
 
 <body class="bg-white text-gray-800 overflow-hidden">
@@ -49,19 +49,15 @@
                 <div class="flex gap-4 mt-8 ml-28 group">
                     <!-- Tombol Kiri -->
                     <a href="#"
-                    class="px-6 py-2 rounded-full
-                            bg-gray-800 text-white
-                            group-hover:bg-white group-hover:text-gray-800
-                            transition-colors duration-300">
+                    id="lihatBtn"
+                    class="px-6 py-2 rounded-full border text-sm bg-gray-800 text-white transition-colors duration-300 hover:bg-gray-700">
                         Lihat Hewan
                     </a>
 
                     <!-- Tombol Kanan -->
-                    <a href="#"
-                    class="px-6 py-2 rounded-full border border-gray-500
-                            bg-white text-gray-800
-                            group-hover:bg-gray-800 group-hover:text-white
-                            transition-colors duration-300">
+                    <a href="{{ route('about.us') }}"
+                    id="pelajariBtn"
+                    class="px-6 py-2 rounded-full border text-sm bg-white text-gray-800 transition-colors duration-300">
                         Pelajari Lebih Lanjut
                     </a>
                 </div>
@@ -83,20 +79,4 @@
         </div>
 
 </body>
-    <script>
-            const login = document.getElementById('loginBtn');
-            const signup = document.getElementById('signupBtn');
-            login.addEventListener('mouseenter', () => {
-                login.classList.add('bg-gray-800', 'text-white');
-                login.classList.remove('bg-white', 'text-gray-800');
-                signup.classList.add('bg-white', 'text-gray-800');
-                signup.classList.remove('bg-gray-800', 'text-white');
-            });
-            login.addEventListener('mouseleave', () => {
-                login.classList.add('bg-white', 'text-gray-800');
-                login.classList.remove('bg-gray-800', 'text-white');
-                signup.classList.add('bg-gray-800', 'text-white');
-                signup.classList.remove('bg-white', 'text-gray-800');
-            });
-    </script>
 </html>

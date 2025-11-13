@@ -25,8 +25,8 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 
-// HOME (setelah login)
-Route::get('/home', [AuthController::class, 'home'])->name('home');
+// USER
+Route::get('/home', [UserController::class, 'home'])->name('home');
 Route::get('/about_us', [UserController::class, 'aboutUs'])->name('about.us');
 
 
