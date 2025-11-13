@@ -1,6 +1,9 @@
 <?php
 
-use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminPetugasController;
+use App\Http\Controllers\AdoptionsController;
+use App\Http\Controllers\AnimalsController;
+use App\Http\Controllers\ReportsController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
@@ -9,7 +12,19 @@ use App\Http\Controllers\UserController;
 
 // Halaman Admin
 Route::prefix('admin')->group(function (){
-    Route::get('/dashboard', [AdminController::class, 'dashboard']);
+    Route::redirect('/', 'admin/dashboard');
+    Route::get('/dashboard', [AdminPetugasController::class, 'dashboard'])->name('admin.dashboard');
+    // User Data
+    Route::get('/user-data', [AdminPetugasController::class, 'user_data'])->name('admin.user-data');
+    
+    // Animal Data
+    Route::get('/animal-data', [AnimalsController::class, 'animal_data'])->name('admin.animal-data');
+    
+    // Adoption Data
+    Route::get('/adoption-data', [AdoptionsController::class, 'adoption_data'])->name('admin.adoption-data');
+    
+    // Report Data
+    Route::get('/report-data', [ReportsController::class, 'report_data'])->name('admin.report-data');
 });
 
 // Halaman utama
