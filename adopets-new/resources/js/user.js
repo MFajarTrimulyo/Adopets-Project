@@ -3,6 +3,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const signup = document.getElementById('signupBtn');
     const lihatHewan = document.getElementById('lihatBtn');
     const pelajari = document.getElementById('pelajariBtn');
+    const btn = document.getElementById('profileMenuBtn');
+    const menu = document.getElementById('profileMenu');
+
 
     // === Login dan Signup Logic ===
     if (login && signup) {
@@ -37,6 +40,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
             lihatHewan.classList.add('bg-white', 'text-gray-800');
             lihatHewan.classList.remove('bg-gray-800', 'text-white');
+        });
+    }
+
+    if (btn && menu) {
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
         });
     }
 });
