@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - AdoPets</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/user.js'])
 </head>
 
 <body class="bg-white text-gray-800 overflow-hidden">
-
     <!-- NAVBAR -->
     <nav class="w-full flex items-center justify-between px-10 py-4">
         <div class="flex items-center gap-2">
@@ -23,17 +22,57 @@
             <li><a href="#" class="hover:text-gray-600">Pelaporan</a></li>
             <li><a href="#" class="hover:text-gray-600">Informasi</a></li>
         </ul>
-        <div class="flex gap-3">
-            <a href="{{ route('login') }}"
-            id="loginBtn"
-            class="px-4 py-1 rounded-full border text-sm bg-white text-gray-800 transition-colors duration-300">
-                Log in
-            </a>
-            <a href="{{ route('register') }}"
-            id="signupBtn"
-            class="px-4 py-1 rounded-full border text-sm bg-gray-800 text-white transition-colors duration-300 hover:bg-gray-700">
-                Sign up
-            </a>
+        <div class="flex gap-3 items-center">
+            @guest
+                {{-- TAMPILAN UNTUK GUEST (belum login) --}}
+                <a href="{{ route('login') }}"
+                id="loginBtn"
+                class="px-4 py-1 rounded-full border text-sm bg-white text-gray-800 transition-colors duration-300">
+                    Log in
+                </a>
+                <a href="{{ route('register') }}"
+                id="signupBtn"
+                class="px-4 py-1 rounded-full border text-sm bg-gray-800 text-white transition-colors duration-300 hover:bg-gray-700">
+                    Sign up
+                </a>
+            @endguest
+
+            @auth
+                <div class="relative">
+                    <!-- FOTO PROFIL -->
+                    <button id="profileMenuBtn" class="flex items-center">
+                        <span class="text-1xl text-gray-700 mr-2">Hi, {{ Auth::user()->username }}</span>
+
+                        <img src="{{ Auth::user()->photo_profile
+                                ? asset('storage/profile/' . Auth::user()->photo_profile)
+                                : asset('images/default-user.png') }}"
+                            class="w-10 h-10 rounded-full object-cover border cursor-pointer">
+                    </button>
+
+                    <!-- DROPDOWN -->
+                    <div id="profileMenu"
+                        class="hidden absolute right-0 top-full mt-2 w-60 bg-white border border-gray-200 shadow-lg rounded-xl py-3 z-50">
+
+                        <div class="px-4 pb-3 border-b">
+                            <p class="font-semibold text-sm">{{ Auth::user()->name }}</p>
+                            <p class="text-xs text-gray-500">{{ Auth::user()->email }}</p>
+                        </div>
+
+                        <a href="{{ route('profile.edit') }}"
+                            class="block px-4 py-2 text-sm hover:bg-gray-100">
+                            Edit Profil
+                        </a>
+
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit"
+                                class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-100">
+                                Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            @endauth
         </div>
     </nav>
 
@@ -49,19 +88,15 @@
                 <div class="flex gap-4 mt-8 ml-28 group">
                     <!-- Tombol Kiri -->
                     <a href="#"
-                    class="px-6 py-2 rounded-full
-                            bg-gray-800 text-white
-                            group-hover:bg-white group-hover:text-gray-800
-                            transition-colors duration-300">
+                    id="lihatBtn"
+                    class="px-6 py-2 rounded-full border text-sm bg-gray-800 text-white transition-colors duration-300 hover:bg-gray-700">
                         Lihat Hewan
                     </a>
 
                     <!-- Tombol Kanan -->
-                    <a href="#"
-                    class="px-6 py-2 rounded-full border border-gray-500
-                            bg-white text-gray-800
-                            group-hover:bg-gray-800 group-hover:text-white
-                            transition-colors duration-300">
+                    <a href="{{ route('about.us') }}"
+                    id="pelajariBtn"
+                    class="px-6 py-2 rounded-full border text-sm bg-white text-gray-800 transition-colors duration-300">
                         Pelajari Lebih Lanjut
                     </a>
                 </div>
@@ -83,20 +118,4 @@
         </div>
 
 </body>
-    <script>
-            const login = document.getElementById('loginBtn');
-            const signup = document.getElementById('signupBtn');
-            login.addEventListener('mouseenter', () => {
-                login.classList.add('bg-gray-800', 'text-white');
-                login.classList.remove('bg-white', 'text-gray-800');
-                signup.classList.add('bg-white', 'text-gray-800');
-                signup.classList.remove('bg-gray-800', 'text-white');
-            });
-            login.addEventListener('mouseleave', () => {
-                login.classList.add('bg-white', 'text-gray-800');
-                login.classList.remove('bg-gray-800', 'text-white');
-                signup.classList.add('bg-gray-800', 'text-white');
-                signup.classList.remove('bg-white', 'text-gray-800');
-            });
-    </script>
 </html>
