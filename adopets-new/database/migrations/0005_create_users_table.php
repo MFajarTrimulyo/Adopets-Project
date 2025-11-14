@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('username')->unique()->nullable(); // tambahkan nullable
             $table->string('password');
-            $table->char('telp_number')->nullable();
+            $table->string('telp_number', 20)->nullable();
             $table->text('address')->nullable();
             $table->foreignId('fk_role')->default(2);
             $table->timestamps();
@@ -35,11 +35,13 @@ return new class extends Migration
 
         Schema::create('sessions', function (Blueprint $table) {
             $table->string('id')->primary();
-            $table->foreignId('user_id')->nullable()->index();
+            $table->char('user_id', 10)->nullable()->index();
             $table->string('ip_address', 45)->nullable();
             $table->text('user_agent')->nullable();
             $table->longText('payload');
             $table->integer('last_activity')->index();
+
+            $table->foreign('user_id')->references('id_user')->on('users');
         });
     }
 
