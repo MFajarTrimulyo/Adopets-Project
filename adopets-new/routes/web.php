@@ -44,6 +44,7 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 // USER
 Route::get('/home', [UserController::class, 'home'])->name('home');
 Route::get('/about_us', [UserController::class, 'aboutUs'])->name('about.us');
+Route::get('/pelaporan', [UserController::class, 'pelaporan'])->name('pelaporan');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');

@@ -18,4 +18,10 @@ class UserController extends Controller
             'title' => 'Tentang Kami'
         ]);
     }
+     public function pelaporan()
+    {
+        return view('pelaporan', [
+            'title' => 'pelaporan'
+        ]);
+    }
 }
