@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Storage;
 
 class AnimalsController extends Controller
 {
-public function index(){
+    public function index(){
         $animals = Animal::with('animal_types', 'statuses')->latest()->paginate(10);
         return view('admin_page.animal_data.index', compact('animals'));
     }

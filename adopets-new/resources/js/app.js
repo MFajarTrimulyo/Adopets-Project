@@ -32,6 +32,12 @@ $(function() {
     if ($('#animal-data-tables').length) {
         new DataTable('#animal-data-tables', {});
     }
+    
+    if ($('#animal-type-data-tables').length) {
+        new DataTable('#animal-type-data-tables', {
+            lengthChange: false,
+        });
+    }
 
     if ($('#adoption-data-tables').length) {
         new DataTable('#adoption-data-tables', {});

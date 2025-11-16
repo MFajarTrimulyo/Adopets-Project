@@ -44,6 +44,10 @@
                                 <i class="fa-solid fa-users fa-fw"></i>
                                 <span>Data Pengguna</span>
                             </a>
+                            <a href="{{ route('admin.animal-type-data.index') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                                <i class="fa-solid fa-file-lines fa-fw"></i>
+                                <span>Data Jenis Hewan</span>
+                            </a>
                             <a href="{{ route('admin.animal-data.index') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
                                 <i class="fa-solid fa-file-lines fa-fw"></i>
                                 <span>Data Hewan</span>

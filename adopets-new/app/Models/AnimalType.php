@@ -8,6 +8,8 @@ class AnimalType extends Model
 {
     protected $primaryKey = 'id_animal_type';
 
+    protected $guarded = [];
+    
     public function animals(){
         return $this->hasMany(Animal::class, 'fk_animal_type');
     }
