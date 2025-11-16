@@ -14,7 +14,6 @@ trait HasCustomId
     {
         static::creating(function ($model) {
             // Panggil fungsi generate ID
-            // $model->getKeyName() akan mengambil nama primary key (misal: 'id_pet')
             $model->{$model->getKeyName()} = self::generateCustomId($model);
         });
     }
@@ -25,9 +24,9 @@ trait HasCustomId
     protected static function generateCustomId($model)
     {
         // Ambil konfigurasi dari model
-        $prefix = $model->getCustomIdPrefix(); // Misal: 'PET'
-        $tableName = $model->getTable();       // Misal: 'pets'
-        $suffixYear = date('y');       // Misal: '25'
+        $prefix = $model->getCustomIdPrefix();
+        $tableName = $model->getTable();
+        $suffixYear = date('y');
 
         return DB::transaction(function () use ($prefix, $suffixYear, $tableName) {
             // 1. Lock baris counter

@@ -39,12 +39,12 @@
                         <td class="text-sm py-4 font-medium">
                             <div class="relative">
                                 <!-- Toggle Button -->
-                                <button class="role-dropdown-toggle p-2 h-8 w-8 rounded-full hover:bg-gray-100 flex items-center justify-center">
+                                <button class="action-dropdown-toggle p-2 h-8 w-8 rounded-full hover:bg-gray-100 flex items-center justify-center">
                                     <i class="fa-solid fa-ellipsis-vertical text-gray-600"></i>
                                 </button>
 
                                 <!-- Dropdown Menu -->
-                                <div class="role-dropdown-menu absolute right-0 top-10 w-40 bg-white shadow-lg rounded-lg py-1 hidden z-10">
+                                <div class="action-dropdown-menu absolute right-0 top-10 w-40 bg-white shadow-lg rounded-lg py-1 hidden z-10">
                                     <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                                         Set Status Pending
                                     </a>

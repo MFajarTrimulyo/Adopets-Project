@@ -16,11 +16,11 @@ class Animal extends Model
     protected $guarded = [];
 
     public function animal_types(){
-        return $this->belongsTo(AnimalType::class);
+        return $this->belongsTo(AnimalType::class, 'fk_animal_type');
     }
 
     public function statuses(){
-        return $this->belongsTo(Status::class);
+        return $this->belongsTo(Status::class, 'fk_status');
     }
 
     public function adoptions(){

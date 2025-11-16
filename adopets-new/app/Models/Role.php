@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Role extends Model
 {
+    protected $guarded = [];
+    protected $primaryKey = 'id_role';
+    
     public function users(){
         return $this->hasMany(User::class, 'fk_role');
     }

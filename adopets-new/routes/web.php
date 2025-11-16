@@ -14,18 +14,26 @@ use App\Http\Controllers\ProfileController;
 // Halaman Admin
 Route::prefix('admin')->group(function (){
     Route::redirect('/', 'admin/dashboard');
-    Route::get('/dashboard', [AdminPetugasController::class, 'dashboard'])->name('admin.dashboard');
-    // User Data
-    Route::get('/user-data', [AdminPetugasController::class, 'user_data'])->name('admin.user-data');
+    Route::get('/dashboard', [AdminPetugasController::class, 'dashboard'])->name('admin.dashboard.index');
     
+    // User Data
+    Route::get('/user-data', [AdminPetugasController::class, 'user_data'])->name('admin.user-data.index');
+    Route::post('/user-data/change-role/{id}', [AdminPetugasController::class, 'change_role'])->name('admin.user-data.change-role');
+
     // Animal Data
-    Route::get('/animal-data', [AnimalsController::class, 'animal_data'])->name('admin.animal-data');
+    Route::get('/animal-data', [AnimalsController::class, 'index'])->name('admin.animal-data.index');
+    Route::get('/animal-data/create', [AnimalsController::class, 'create'])->name('admin.animal-data.create');
+    Route::post('/animal-data', [AnimalsController::class, 'store'])->name('admin.animal-data.store');
+    Route::get('/animal-data/{id}/edit', [AnimalsController::class, 'edit'])->name('admin.animal-data.edit');
+    Route::put('/animal-data/{id}', [AnimalsController::class, 'update'])->name('admin.animal-data.update');
+    Route::delete('/animal-data/{id}', [AnimalsController::class, 'destroy'])->name('admin.animal-data.destroy');
+    Route::post('/animal-data/change-status/{id}', [AnimalsController::class, 'change_status'])->name('admin.animal-data.change-status');
     
     // Adoption Data
-    Route::get('/adoption-data', [AdoptionsController::class, 'adoption_data'])->name('admin.adoption-data');
+    Route::get('/adoption-data', [AdoptionsController::class, 'adoption_data'])->name('admin.adoption-data.index');
     
     // Report Data
-    Route::get('/report-data', [ReportsController::class, 'report_data'])->name('admin.report-data');
+    Route::get('/report-data', [ReportsController::class, 'report_data'])->name('admin.report-data.index');
 });
 
 // Halaman utama

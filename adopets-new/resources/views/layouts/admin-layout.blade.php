@@ -10,7 +10,9 @@
     {{-- <script src="{{ asset('js/jquery-3.7.1.min.js') }}"></script> --}}
 
 </head>
-<body class="bg-gray-100">
+<body class="bg-gray-100" 
+        data-success-message="{{ session('success') }}"
+        data-error-message="{{ session('error') }}">
     <div class="flex flex-col min-h-screen">
         <nav class="bg-white shadow-sm p-4 flex items-center justify-between relative z-20 font-fredoka">
             <!-- Dropdown -->
@@ -34,23 +36,23 @@
                     <div id="dropdown-menu" class="absolute top-full left-0 mt-2 w-64 bg-white shadow-lg rounded-lg py-2 hidden z-30 transition-transform transi duration-300">
                         <nav class="flex-1 px-2 py-2 space-y-1">
                             <!-- Tautan (Ikon Diganti) -->
-                            <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-3 px-4 py-2 bg-blue-50 text-blue-600 font-semibold rounded-lg">
+                            <a href="{{ route('admin.dashboard.index') }}" class="flex items-center space-x-3 px-4 py-2 bg-blue-50 text-blue-600 font-semibold rounded-lg">
                                 <i class="fa-solid fa-table-cells-large fa-fw"></i>
                                 <span>Dashboard</span>
                             </a>
-                            <a href="{{ route('admin.user-data') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                            <a href="{{ route('admin.user-data.index') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
                                 <i class="fa-solid fa-users fa-fw"></i>
                                 <span>Data Pengguna</span>
                             </a>
-                            <a href="{{ route('admin.animal-data') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                            <a href="{{ route('admin.animal-data.index') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
                                 <i class="fa-solid fa-file-lines fa-fw"></i>
                                 <span>Data Hewan</span>
                             </a>
-                            <a href="{{ route('admin.adoption-data') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                            <a href="{{ route('admin.adoption-data.index') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
                                 <i class="fa-solid fa-paw fa-fw"></i>
                                 <span>Data Adopsi</span>
                             </a>
-                            <a href="{{ route('admin.report-data') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                            <a href="{{ route('admin.report-data.index') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
                                 <i class="fa-solid fa-chart-bar fa-fw"></i>
                                 <span>Data Laporan Hewan</span>
                             </a>
@@ -98,10 +100,13 @@
                         <div class="border-t border-gray-100 my-1"></div>
 
                         <!-- Logout -->
-                        <a href="{{ route('logout') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
-                            <i class="fa-solid fa-right-from-bracket fa-fw"></i>
-                            <span>Logout</span>
-                        </a>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                                <i class="fa-solid fa-right-from-bracket fa-fw"></i>
+                                <span>Logout</span>
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
