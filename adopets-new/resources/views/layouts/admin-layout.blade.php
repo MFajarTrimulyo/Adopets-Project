@@ -96,11 +96,6 @@
                             <span>My Profile</span>
                         </a>
 
-                        <!-- Setting -->
-                        <a href="#" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
-                            <i class="fa-solid fa-gear fa-fw"></i>
-                            <span>Setting</span>
-                        </a>
                         <div class="border-t border-gray-100 my-1"></div>
 
                         <!-- Logout -->
