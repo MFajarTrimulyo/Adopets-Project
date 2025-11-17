@@ -21,7 +21,7 @@ class AdminSeeder extends Seeder
             'telp_number' => '0881036335537',
             'address' => 'Universitas Negeri Malang',
             'fk_role' => 1,
-            'password' => bcrypt('admin2721'),
+            'password' => bcrypt('admin27172'),
         ]);
     }
 }

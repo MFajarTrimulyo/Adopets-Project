@@ -39,9 +39,12 @@ Route::middleware('hakakses:Admin')->prefix('admin')->group(function (){
 
     // Adoption Data
     Route::get('/adoption-data', [AdoptionsController::class, 'adoption_data'])->name('admin.adoption-data.index');
-    
+    Route::post('/adoption-data/change-status/{id}', [AdoptionsController::class, 'change_status'])->name('admin.adoption-data.change-status');
+
     // Report Data
     Route::get('/report-data', [ReportsController::class, 'report_data'])->name('admin.report-data.index');
+    Route::post('/report-data/change-status/{id}', [ReportsController::class, 'change_status'])->name('admin.report-data.change-status');
+    
 });
 
 // Halaman utama

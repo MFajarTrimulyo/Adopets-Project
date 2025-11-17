@@ -68,10 +68,10 @@ class User extends Authenticatable
     }
 
     public function adoptions(){
-        return $this->hasMany(Adoption::class, 'fk_user');
+        return $this->hasMany(Adoption::class, 'fk_user_id');
     }
 
     public function reports(){
-        return $this->hasMany(Report::class, 'fk_user');
+        return $this->hasMany(Report::class, 'fk_user_id');
     }
 }
