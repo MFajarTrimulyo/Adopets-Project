@@ -53,7 +53,7 @@
                                 </button>
 
                                 <!-- Dropdown Menu -->
-                                <div class="action-dropdown-menu absolute right-0 top-10 w-40 bg-white shadow-lg rounded-lg py-1 hidden z-10">
+                                <div class="action-dropdown-menu absolute right-0 top-10 w-48 bg-white shadow-lg rounded-lg py-1 hidden z-10">
                                     <form action="{{ route('admin.adoption-data.change-status', ['id' => $adoption->id_adoption]) }}" method="post">
                                         @csrf
                                         @method('POST')
