@@ -12,7 +12,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 
 // Halaman Admin
-Route::prefix('admin')->group(function (){
+Route::middleware('hakakses:Admin')->prefix('admin')->group(function (){
     Route::redirect('/', 'admin/dashboard');
     Route::get('/dashboard', [AdminPetugasController::class, 'dashboard'])->name('admin.dashboard.index');
     
