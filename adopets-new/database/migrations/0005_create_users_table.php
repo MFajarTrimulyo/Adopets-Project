@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('password');
             $table->string('telp_number', 20)->nullable();
             $table->text('address')->nullable();
-            $table->foreignId('fk_role')->default(2);
+            $table->foreignId('fk_role')->default(3);
             $table->timestamps();
 
             $table->foreign('fk_role')->references('id_role')->on('roles')->onDelete('cascade');

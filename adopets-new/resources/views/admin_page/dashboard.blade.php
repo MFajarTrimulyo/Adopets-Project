@@ -44,7 +44,7 @@
             <div class="grid grid-cols-1 gap-1 w-auto p-4 text-black bg-white shadow-sm rounded">
                 <div class="flex justify-between col-span-3">
                     <label class="mb-4 text-xl font-medium">Tabel Adopsi</label>
-                    <a href="{{ route('admin.adoption-data') }}" class="flex w-auto h-8 px-4  border border-gray-500 rounded justify-content-center items-center">
+                    <a href="{{ route('admin.adoption-data.index') }}" class="flex w-auto h-8 px-4  border border-gray-500 rounded justify-content-center items-center">
                         <span class="text-sm">See All</span>
                     </a>
                 </div>
@@ -80,7 +80,7 @@
             <div class="grid grid-cols-1 gap-1 w-auto p-4 text-black bg-white shadow-sm rounded">
                 <div class="flex justify-between col-span-3">
                     <label class="mb-4 text-xl font-medium">Tabel Laporan</label>
-                    <a href="{{ route('admin.report-data') }}" class="flex w-auto h-8 px-4  border border-gray-500 rounded justify-content-center items-center">
+                    <a href="{{ route('admin.report-data.index') }}" class="flex w-auto h-8 px-4  border border-gray-500 rounded justify-content-center items-center">
                         <span class="text-sm">See All</span>
                     </a>
                 </div>

@@ -1,5 +1,5 @@
 @extends('layouts.admin-layout')
-@section('title', 'Data Hewan')
+@section('title', 'Data Jenis Hewan')
 @section('content')
 <div class="h-auto font-fredoka">
     <div class="grid grid-cols-1 mt-8 gap-4 ">
@@ -33,7 +33,7 @@
                                     </button>
 
                                     <!-- Dropdown Menu -->
-                                    <div class="action-dropdown-menu absolute right-0 top-10 w-40 bg-white shadow-lg rounded-lg py-1 hidden z-10">
+                                    <div class="action-dropdown-menu absolute right-52 top-10 w-40 bg-white shadow-lg rounded-lg py-1 hidden z-10">
                                         <a href="{{ route('admin.animal-type-data.edit', $animal_type->id_animal_type) }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                                             Edit Hewan
                                         </a>

@@ -35,28 +35,52 @@
                     <!-- Dropdown Menu -->
                     <div id="dropdown-menu" class="absolute top-full left-0 mt-2 w-64 bg-white shadow-lg rounded-lg py-2 hidden z-30 transition-transform transi duration-300">
                         <nav class="flex-1 px-2 py-2 space-y-1">
-                            <!-- Tautan (Ikon Diganti) -->
-                            <a href="{{ route('admin.dashboard.index') }}" class="flex items-center space-x-3 px-4 py-2 bg-blue-50 text-blue-600 font-semibold rounded-lg">
+                            <!-- Tautan -->
+                            <a href="{{ route('admin.dashboard.index') }}" 
+                                class="flex items-center space-x-3 px-4 py-2 rounded-lg
+                                    {{ request()->routeIs('admin.dashboard.index') 
+                                        ? 'bg-blue-50 text-blue-600 font-semibold' 
+                                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                                 <i class="fa-solid fa-table-cells-large fa-fw"></i>
                                 <span>Dashboard</span>
                             </a>
-                            <a href="{{ route('admin.user-data.index') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                            <a href="{{ route('admin.user-data.index') }}" 
+                                class="flex items-center space-x-3 px-4 py-2 rounded-lg
+                                    {{ request()->routeIs('admin.user-data.*') 
+                                        ? 'bg-blue-50 text-blue-600 font-semibold' 
+                                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                                 <i class="fa-solid fa-users fa-fw"></i>
                                 <span>Data Pengguna</span>
                             </a>
-                            <a href="{{ route('admin.animal-type-data.index') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                            <a href="{{ route('admin.animal-type-data.index') }}" 
+                                class="flex items-center space-x-3 px-4 py-2 rounded-lg
+                                    {{ request()->routeIs('admin.animal-type-data.*') 
+                                        ? 'bg-blue-50 text-blue-600 font-semibold' 
+                                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                                 <i class="fa-solid fa-file-lines fa-fw"></i>
                                 <span>Data Jenis Hewan</span>
                             </a>
-                            <a href="{{ route('admin.animal-data.index') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                            <a href="{{ route('admin.animal-data.index') }}" 
+                                class="flex items-center space-x-3 px-4 py-2 rounded-lg
+                                    {{ request()->routeIs('admin.animal-data.*') 
+                                        ? 'bg-blue-50 text-blue-600 font-semibold' 
+                                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                                 <i class="fa-solid fa-file-lines fa-fw"></i>
                                 <span>Data Hewan</span>
                             </a>
-                            <a href="{{ route('admin.adoption-data.index') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                            <a href="{{ route('admin.adoption-data.index') }}" 
+                                class="flex items-center space-x-3 px-4 py-2 rounded-lg
+                                    {{ request()->routeIs('admin.adoption-data.*') 
+                                        ? 'bg-blue-50 text-blue-600 font-semibold' 
+                                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                                 <i class="fa-solid fa-paw fa-fw"></i>
                                 <span>Data Adopsi</span>
                             </a>
-                            <a href="{{ route('admin.report-data.index') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                            <a href="{{ route('admin.report-data.index') }}" 
+                                class="flex items-center space-x-3 px-4 py-2 rounded-lg
+                                    {{ request()->routeIs('admin.report-data.*') 
+                                        ? 'bg-blue-50 text-blue-600 font-semibold' 
+                                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                                 <i class="fa-solid fa-chart-bar fa-fw"></i>
                                 <span>Data Laporan Hewan</span>
                             </a>
@@ -69,20 +93,23 @@
                 <!-- Notifikasi -->
                 <div>
                     <div class="relative p-1 text-gray-500 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-full">
-                        <span class="absolute top-[5px] right-[5px] inline-flex items-center justify-center p-1 text-red-100 bg-red-500 animate-ping opacity-75 rounded-full"></span>
-                        <span class="absolute top-[5px] right-[5px] inline-flex items-center justify-center p-1 text-red-100 bg-red-500 rounded-full"></span>
-                        <i class="fa-regular fa-bell fa-xl"></i>
+                        <span class="absolute top-1.5 right-1 inline-flex items-center justify-center p-1 text-red-100 bg-red-500 animate-ping opacity-75 rounded-full"></span>
+                        <span class="absolute top-1.5 right-1 inline-flex items-center justify-center p-1 text-red-100 bg-red-500 rounded-full"></span>
+                        <i class="fa-regular fa-bell fa-lg"></i>
                     </div>
                 </div>
 
                 <!-- Profile Dropdown -->
                 <div class="relative">
                     <button id="profile-toggle" class="flex items-center space-x-2 focus:outline-none">
+                        
                         <!-- Profile Image -->
-                        <img class="w-8 h-8 rounded-full object-cover" src="https://placehold.co/40x40/E2E8F0/718096?text=U" alt="Profile picture" onerror="this.src='https://placehold.co/40x40/E2E8F0/718096?text=U'">
+                        <img class="w-8 h-8 rounded-full object-cover" src="{{ Auth::user()->photo_profile
+                                ? asset('storage/profile/' . Auth::user()->photo_profile)
+                                : 'https://placehold.co/40x40/E2E8F0/718096?text=A' }}" alt="Profile picture" onerror="this.src='https://placehold.co/40x40/E2E8F0/718096?text=U'">
                         
                         <!-- Profile Name (optional) -->
-                        <span class="hidden sm:inline text-gray-800 font-medium">User Name</span>
+                        <span class="hidden sm:inline text-gray-800 font-medium">{{ Auth::user()->name }}</span>
                         
                         <!-- Dropdown Icon -->
                         <i id="profile-icon" class="fa-solid fa-chevron-down fa-sm text-gray-500 transition-transform duration-300"></i>
@@ -91,7 +118,7 @@
                     <!-- Profile Dropdown Menu -->
                     <div id="profile-menu" class="absolute top-full right-0 mt-2 w-48 bg-white shadow-lg rounded-lg py-2 hidden z-30">
                         <!-- My Profile -->
-                        <a href="#" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                        <a href="{{ route('profile.edit', Auth::user()->id) }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
                             <i class="fa-solid fa-user fa-fw"></i>
                             <span>My Profile</span>
                         </a>

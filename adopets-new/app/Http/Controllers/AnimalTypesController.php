@@ -47,7 +47,7 @@ class AnimalTypesController extends Controller
     public function destroy($id){
         $animal_type = AnimalType::findOrFail($id);
 
-        $animal_type->delete($id);
+        $animal_type->delete();
         return redirect()->back()->with('success', 'Data Jenis Hewan berhasil dihapus');
     }
 }

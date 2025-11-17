@@ -85,7 +85,7 @@ class AnimalsController extends Controller
             Storage::disk('public')->delete($animal->foto);
         }
         
-        $animal->delete($id);
+        $animal->delete();
         return redirect()->back()->with('success', 'Data Hewan berhasil dihapus');
     }
 
