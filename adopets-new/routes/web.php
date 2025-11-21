@@ -17,13 +17,13 @@ Route::prefix('admin')->group(function (){
     Route::get('/dashboard', [AdminPetugasController::class, 'dashboard'])->name('admin.dashboard');
     // User Data
     Route::get('/user-data', [AdminPetugasController::class, 'user_data'])->name('admin.user-data');
-    
+
     // Animal Data
     Route::get('/animal-data', [AnimalsController::class, 'animal_data'])->name('admin.animal-data');
-    
+
     // Adoption Data
     Route::get('/adoption-data', [AdoptionsController::class, 'adoption_data'])->name('admin.adoption-data');
-    
+
     // Report Data
     Route::get('/report-data', [ReportsController::class, 'report_data'])->name('admin.report-data');
 });
@@ -43,7 +43,10 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 
 // USER
 Route::get('/home', [UserController::class, 'home'])->name('home');
-Route::get('/about_us', [UserController::class, 'aboutUs'])->name('about.us');
+Route::get('/about-us', [UserController::class, 'aboutUs'])->name('about.us');
+Route::get('/daftar-hewan', [UserController::class, 'listAnimal'])->name('daftar.hewan');
+
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -56,3 +59,6 @@ Route::post('/logout', function (Request $request) {
     $request->session()->regenerateToken();
     return redirect('/home');
 })->name('logout');
+
+
+

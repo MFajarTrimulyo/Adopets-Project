@@ -18,7 +18,7 @@
         <ul class="hidden md:flex text-right gap-6 text-sm font-medium">
             <li><a href="{{ route('home') }}" class="bg-gray-800 hover:bg-gray-500 text-white rounded-full px-4 py-1">Home</a></li>
             <li><a href="{{ route('about.us') }}" class="hover:text-gray-600">Tentang kami</a></li>
-            <li><a href="#" class="hover:text-gray-600">Daftar hewan</a></li>
+            <li><a href="{{ route('daftar.hewan') }}" class="hover:text-gray-600">Daftar hewan</a></li>
             <li><a href="#" class="hover:text-gray-600">Pelaporan</a></li>
             <li><a href="#" class="hover:text-gray-600">Informasi</a></li>
         </ul>

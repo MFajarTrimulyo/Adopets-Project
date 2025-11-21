@@ -17,5 +17,33 @@ class UserController extends Controller
         return view('about_us', [
             'title' => 'Tentang Kami'
         ]);
+
+
     }
+
+    public function listAnimal()
+{
+    $kucing = [
+        ['nama' => 'Smokey', 'umur' => '2 Tahun', 'jk' => 'Betina', 'ras' => 'Anggora', 'gambar' => '/img/cat1.jpg'],
+        ['nama' => 'Snowy', 'umur' => '1 Tahun', 'jk' => 'Jantan', 'ras' => 'Persia', 'gambar' => '/img/cat1.jpg'],
+        ['nama' => 'Luna', 'umur' => '3 Tahun', 'jk' => 'Betina', 'ras' => 'British Shorthair', 'gambar' => '/img/cat1.jpg'],
+    ];
+
+    $anjing = [
+        ['nama' => 'Buddy', 'umur' => '1 Tahun', 'jk' => 'Jantan', 'ras' => 'Husky', 'gambar' => '/img/dog1.jpg'],
+        ['nama' => 'Rocky', 'umur' => '2 Tahun', 'jk' => 'Jantan', 'ras' => 'Golden Retriever', 'gambar' => '/img/dog1.jpg'],
+        ['nama' => 'Bella', 'umur' => '1 Tahun', 'jk' => 'Betina', 'ras' => 'Bulldog', 'gambar' => '/img/dog1.jpg'],
+    ];
+
+    return view('list_animal', compact('kucing', 'anjing'));
 }
+
+
+
+
+
+
+
+
+}
+
