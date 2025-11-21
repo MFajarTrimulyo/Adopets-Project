@@ -36,7 +36,7 @@ class UserController extends Controller
     ];
 
     return view('list_animal', compact('kucing', 'anjing'));
-    
+    }
      public function pelaporan()
     {
         return view('pelaporan', [
@@ -52,5 +52,5 @@ class UserController extends Controller
 
 
 
-}
+
 
