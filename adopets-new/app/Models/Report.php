@@ -16,15 +16,15 @@ class Report extends Model
     protected $guarded = [];
 
     public function users(){
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'fk_user_id', 'id_user');
     }
 
     public function animal_types(){
-        return $this->belongsTo(AnimalType::class);
+        return $this->belongsTo(AnimalType::class, 'fk_animal_type');
     }
 
     public function statuses(){
-        return $this->belongsTo(Status::class);
+        return $this->belongsTo(Status::class, 'fk_status');
     }
 
     // Definisikan prefix untuk tabel ini

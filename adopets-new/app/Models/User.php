@@ -64,14 +64,14 @@ class User extends Authenticatable
     }
 
     public function roles(){
-        return $this->belongsTo(Role::class);
+        return $this->belongsTo(Role::class, 'fk_role');
     }
 
     public function adoptions(){
-        return $this->hasMany(Adoption::class, 'fk_user');
+        return $this->hasMany(Adoption::class, 'fk_user_id');
     }
 
     public function reports(){
-        return $this->hasMany(Report::class, 'fk_user');
+        return $this->hasMany(Report::class, 'fk_user_id');
     }
 }

@@ -16,9 +16,9 @@ class RoleSeeder extends Seeder
     {
         $now = Carbon::now();
         DB::table('roles')->insert([
-            ['name_role' => 'admin', 'created_at' => $now, 'updated_at' => $now],
-            ['name_role' => 'employee', 'created_at' => $now, 'updated_at' => $now],
-            ['name_role' => 'user', 'created_at' => $now, 'updated_at' => $now],
+            ['name_role' => 'Admin', 'created_at' => $now, 'updated_at' => $now],
+            ['name_role' => 'Employee', 'created_at' => $now, 'updated_at' => $now],
+            ['name_role' => 'User', 'created_at' => $now, 'updated_at' => $now],
         ]);
     }
 }

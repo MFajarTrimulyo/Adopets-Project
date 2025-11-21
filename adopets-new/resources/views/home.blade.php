@@ -20,6 +20,8 @@
             <li><a href="{{ route('about.us') }}" class="hover:text-gray-600">Tentang kami</a></li>
             <li><a href="{{ route('daftar.hewan') }}" class="hover:text-gray-600">Daftar hewan</a></li>
             <li><a href="#" class="hover:text-gray-600">Pelaporan</a></li>
+            <li><a href="#" class="hover:text-gray-600">Daftar hewan</a></li>
+            <li><a href="{{ route('pelaporan') }}" class="hover:text-gray-600">Pelaporan</a></li>
             <li><a href="#" class="hover:text-gray-600">Informasi</a></li>
         </ul>
         <div class="flex gap-3 items-center">

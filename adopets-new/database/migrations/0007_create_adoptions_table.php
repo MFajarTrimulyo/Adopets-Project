@@ -16,8 +16,8 @@ return new class extends Migration
             $table->char('id_adoption', 10)->primary();
             $table->char('fk_user_id');
             $table->char('fk_animal');
-            $table->dateTime('application_date');
-            $table->dateTime('description');
+            $table->dateTime('adoption_date');
+            $table->text('description');
             $table->foreignId('fk_status');
             $table->timestamps();
 

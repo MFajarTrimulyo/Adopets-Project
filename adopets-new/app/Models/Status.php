@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Status extends Model
 {
+
+    protected $primaryKey = 'id_status';
     public function animals(){
         return $this->hasMany(Animal::class, 'fk_status');
     }

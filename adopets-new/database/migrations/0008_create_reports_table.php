@@ -19,6 +19,7 @@ return new class extends Migration
             $table->char('fk_user_id');
             $table->foreignId('fk_animal_type');
             $table->decimal('location', 11, 8);
+            $table->datetime('reported_at');
             $table->foreignId('fk_status');
             $table->text('information');
             $table->timestamps();

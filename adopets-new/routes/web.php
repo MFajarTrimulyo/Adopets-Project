@@ -12,9 +12,10 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 
 // Halaman Admin
-Route::prefix('admin')->group(function (){
+Route::middleware('hakakses:Admin')->prefix('admin')->group(function (){
     Route::redirect('/', 'admin/dashboard');
-    Route::get('/dashboard', [AdminPetugasController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/dashboard', [AdminPetugasController::class, 'dashboard'])->name('admin.dashboard.index');
+
     // User Data
     Route::get('/user-data', [AdminPetugasController::class, 'user_data'])->name('admin.user-data');
 
@@ -23,9 +24,34 @@ Route::prefix('admin')->group(function (){
 
     // Adoption Data
     Route::get('/adoption-data', [AdoptionsController::class, 'adoption_data'])->name('admin.adoption-data');
+    Route::get('/user-data', [AdminPetugasController::class, 'user_data'])->name('admin.user-data.index');
+    Route::post('/user-data/change-role/{id}', [AdminPetugasController::class, 'change_role'])->name('admin.user-data.change-role');
+
+    // Animal Types Data
+    Route::get('/animal-types', [App\Http\Controllers\AnimalTypesController::class, 'index'])->name('admin.animal-type-data.index');
+    Route::get('/animal-types/create', [App\Http\Controllers\AnimalTypesController::class, 'create'])->name('admin.animal-type-data.create');
+    Route::post('/animal-types', [App\Http\Controllers\AnimalTypesController::class, 'store'])->name('admin.animal-type-data.store');
+    Route::get('/animal-types/{id}/edit', [App\Http\Controllers\AnimalTypesController::class, 'edit'])->name('admin.animal-type-data.edit');
+    Route::put('/animal-types/{id}', [App\Http\Controllers\AnimalTypesController::class, 'update'])->name('admin.animal-type-data.update');
+    Route::delete('/animal-types/{id}', [App\Http\Controllers\AnimalTypesController::class, 'destroy'])->name('admin.animal-type-data.destroy');
+
+    // Animal Data
+    Route::get('/animal-data', [AnimalsController::class, 'index'])->name('admin.animal-data.index');
+    Route::get('/animal-data/create', [AnimalsController::class, 'create'])->name('admin.animal-data.create');
+    Route::post('/animal-data', [AnimalsController::class, 'store'])->name('admin.animal-data.store');
+    Route::get('/animal-data/{id}/edit', [AnimalsController::class, 'edit'])->name('admin.animal-data.edit');
+    Route::put('/animal-data/{id}', [AnimalsController::class, 'update'])->name('admin.animal-data.update');
+    Route::delete('/animal-data/{id}', [AnimalsController::class, 'destroy'])->name('admin.animal-data.destroy');
+    Route::post('/animal-data/change-status/{id}', [AnimalsController::class, 'change_status'])->name('admin.animal-data.change-status');
+
+    // Adoption Data
+    Route::get('/adoption-data', [AdoptionsController::class, 'adoption_data'])->name('admin.adoption-data.index');
+    Route::post('/adoption-data/change-status/{id}', [AdoptionsController::class, 'change_status'])->name('admin.adoption-data.change-status');
 
     // Report Data
-    Route::get('/report-data', [ReportsController::class, 'report_data'])->name('admin.report-data');
+    Route::get('/report-data', [ReportsController::class, 'report_data'])->name('admin.report-data.index');
+    Route::post('/report-data/change-status/{id}', [ReportsController::class, 'change_status'])->name('admin.report-data.change-status');
+
 });
 
 // Halaman utama
@@ -43,10 +69,11 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 
 // USER
 Route::get('/home', [UserController::class, 'home'])->name('home');
-Route::get('/about-us', [UserController::class, 'aboutUs'])->name('about.us');
 Route::get('/daftar-hewan', [UserController::class, 'listAnimal'])->name('daftar.hewan');
 
 
+Route::get('/about_us', [UserController::class, 'aboutUs'])->name('about.us');
+Route::get('/pelaporan', [UserController::class, 'pelaporan'])->name('pelaporan');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');

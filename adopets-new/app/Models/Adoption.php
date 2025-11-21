@@ -16,15 +16,15 @@ class Adoption extends Model
     protected $guarded = [];
 
     public function users(){
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'fk_user_id', 'id_user');
     }
 
     public function animals(){
-        return $this->belongsTo(Animal::class);
+        return $this->belongsTo(Animal::class, 'fk_animal', 'id_animal');
     }
 
     public function statuses(){
-        return $this->belongsTo(Status::class);
+        return $this->belongsTo(Status::class, 'fk_status', 'id_status');
     }
 
     // Definisikan prefix untuk tabel ini
