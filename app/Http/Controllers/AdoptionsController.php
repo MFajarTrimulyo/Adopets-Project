@@ -26,11 +26,32 @@ class AdoptionsController extends Controller
         return redirect()->route('admin.adoption-data.index')->with('success', 'Status Adopsi berhasil diupdate');
     }
 
+    public function destroy($id)
+    {
+        $adoption = Adoption::findOrFail($id);
+
+        $animal = Animal::find($adoption->fk_animal);
+        if ($animal && $adoption->fk_status != 5) { // If not approved/completed
+             $animal->update(['fk_status' => 1]); // Set back to Available
+        }
+
+        $adoption->delete();
+
+        return redirect()->back()->with('success', 'Data pengajuan berhasil dihapus.');
+    }
+
+
+
+
     // Form Adoption User
     public function showForm($id)
     {
         $animal = Animal::with('animal_types')->findOrFail($id);
         $user = Auth::user();
+
+        if ($animal->fk_status != 1) { // Available
+            return redirect()->route('home')->with('error', 'Maaf, hewan ini sedang dalam proses adopsi atau sudah diadopsi.');
+        }
 
         return view('user_page.list_animals.form-adoption', compact('animal', 'user'));
     }
@@ -38,6 +59,12 @@ class AdoptionsController extends Controller
     public function store(Request $request)
     {
         // dd($request->all()); 
+
+        $animal = Animal::findOrFail($request->fk_animal);
+        
+        if ($animal->fk_status != 1) {
+            return redirect()->route('home')->with('error', 'Maaf, hewan ini baru saja diambil orang lain.');
+        }
 
         $request->validate([
             'fk_animal'     => 'required|exists:animals,id_animal',
@@ -61,9 +88,11 @@ class AdoptionsController extends Controller
             'fk_animal'     => $request->fk_animal,
             'adoption_date' => $request->adoption_date,
             'description'   => $request->description,
-            'fk_status' => Status::where('name_status', 'Pending')
-                ->where('name_table', 'adoptions')
-                ->value('id_status'),
+            'fk_status' => 4,
+        ]);
+
+        $animal->update([
+            'fk_status' => 2 // ID 2 = Pending Adoption
         ]);
 
         // 4. REDIRECT

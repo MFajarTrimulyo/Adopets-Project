@@ -139,7 +139,7 @@
         </nav>
 
         <!--  MAIN CONTENT  -->
-        <main class="flex-1 p-6">
+        <main class="flex-1 p-6 px-16">
             @yield('content')
         </main>
 

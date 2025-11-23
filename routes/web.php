@@ -90,6 +90,7 @@ Route::middleware('hakakses:Admin')->prefix('admin')->group(function (){
     // Adoption Data
     Route::get('/adoption-data', [AdoptionsController::class, 'adoption_data'])->name('admin.adoption-data.index');
     Route::post('/adoption-data/change-status/{id}', [AdoptionsController::class, 'change_status'])->name('admin.adoption-data.change-status');
+    Route::delete('/adoption-data/{id}', [AdoptionsController::class, 'destroy'])->name('admin.adoption-data.destroy');
 
     // Report Data
     Route::get('/report-data', [ReportsController::class, 'report_data'])->name('admin.report-data.index');

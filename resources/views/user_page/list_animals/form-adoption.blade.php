@@ -93,9 +93,10 @@
                                    class="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-gray-900 focus:border-gray-900 outline-none transition">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Rencana Jemput <span class="text-red-500">*</span></label>
-                            <input type="date" name="adoption_date" required
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Waktu Rencana Jemput <span class="text-red-500">*</span></label>
+                            <input type="datetime-local" name="adoption_date" required
                                    class="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-gray-900 focus:border-gray-900 outline-none transition">
+                            <p class="text-[10px] text-gray-400 mt-1">Pilih tanggal dan jam kedatangan Anda.</p>
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-sm font-medium text-gray-700 mb-1">Alamat Lengkap <span class="text-red-500">*</span></label>

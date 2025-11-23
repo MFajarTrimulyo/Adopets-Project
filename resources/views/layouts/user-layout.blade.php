@@ -8,7 +8,10 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-white text-gray-800 min-h-screen flex flex-col font-sans">
+<body class="bg-white text-gray-800 min-h-screen flex flex-col font-sans"
+    data-success-message="{{ session('success') }}"
+    data-error-message="{{ session('error') }}">
+    
     <!-- NAVBAR -->
     <nav class="w-full flex items-center justify-between px-10 py-4 shadow-sm">
         <div class="flex items-center gap-2">
@@ -114,6 +117,12 @@
                             <a href="{{--  --}}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
                                 <i class="fa-solid fa-paw fa-fw"></i>
                                 <span>Adopsiku</span>
+                            </a>
+                            
+                            <!-- Adopsiku -->
+                            <a href="{{--  --}}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                                <i class="fa-solid fa-file-pen fa-fw"></i>
+                                <span>Laporanku</span>
                             </a>
 
                             <hr class="border my-2 border-gray-100">
