@@ -37,11 +37,23 @@ class ReportsController extends Controller
 
 
 
-    // Kirim Laporan User
+    // Laporan User
     public function create()
     {
         $animalTypes = AnimalType::all();
         return view('user_page.pelaporan.index', compact('animalTypes'));
+    }
+
+    public function myReports()
+    {
+        $user = Auth::user();
+        
+        $reports = $user->reports()
+                        ->with(['animal_types', 'statuses'])
+                        ->orderBy('reported_at', 'desc')
+                        ->get();
+
+        return view('user_page.laporanku.index', compact('reports'));
     }
 
     public function store(Request $request)

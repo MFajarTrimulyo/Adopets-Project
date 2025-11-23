@@ -47,9 +47,13 @@ Route::middleware('auth')->group(function () {
     // Adopsiku Route
     Route::get('/adopsiku', [AdoptionsController::class, 'myAdoptions'])->name('adopsiku');
     
+    // Laporanku
+    Route::get('/laporanku', [ReportsController::class, 'myReports'])->name('laporanku');
+    
     // Pelaporan
     Route::get('/pelaporan', [ReportsController::class, 'create'])->name('pelaporan');
     Route::post('/pelaporan', [ReportsController::class, 'store'])->name('pelaporan.store');
+
 
     // Logout
     Route::post('/logout', function (Request $request) {

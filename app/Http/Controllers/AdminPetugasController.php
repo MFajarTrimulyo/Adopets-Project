@@ -28,11 +28,11 @@ class AdminPetugasController extends Controller
     }
 
     public function change_role(Request $request, $id){
-        $roles_id = $request->input('roles_id');
+        $role_id = $request->input('role_id');
 
         $user = User::findOrFail($id);
         
-        $user->fk_role = $roles_id; 
+        $user->fk_role = $role_id; 
         $user->save();
 
         return redirect()->back()->with('success', 'Role Pengguna berhasil diubah.');
