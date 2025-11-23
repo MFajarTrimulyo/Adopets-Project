@@ -10,7 +10,7 @@
 
 <body class="bg-white text-gray-800 min-h-screen flex flex-col">
     <!-- NAVBAR -->
-    <nav class="w-full flex items-center justify-between px-10 py-4">
+    <nav class="w-full flex items-center justify-between px-10 py-4 shadow-sm">
         <div class="flex items-center gap-2">
             <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-10">
             <span class="font-bold text-xl">AdoPets</span>
