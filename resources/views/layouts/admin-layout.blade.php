@@ -147,5 +147,27 @@
             Copyright &copy; {{ date('Y') }} AdoPets. All Rights Reserved.
         </footer>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const dropdowns = document.querySelectorAll('.dropdown-container');
+            dropdowns.forEach(container => {
+                const trigger = container.querySelector('.dropdown-trigger');
+                const menu = container.querySelector('.dropdown-menu');
+                
+                trigger.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    document.querySelectorAll('.dropdown-menu').forEach(item => {
+                        if (item !== menu) item.classList.add('hidden');
+                    });
+                    menu.classList.toggle('hidden');
+                });
+            });
+            
+            document.addEventListener('click', function () {
+                document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.add('hidden'));
+            });
+        });
+    </script>
 </body>
 </html>

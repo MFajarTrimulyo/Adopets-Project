@@ -85,10 +85,16 @@
                         <button id="profile-toggle" class="flex items-center space-x-2 focus:outline-none">
                             
                             <!-- Profile Image -->
-                            <img class="w-8 h-8 rounded-full object-cover" src="{{ Auth::user()->photo_profile
-                                    ? asset('storage/profile/' . Auth::user()->photo_profile)
-                                    : 'https://placehold.co/40x40/E2E8F0/718096?text=A' }}" alt="Profile picture" onerror="this.src='https://placehold.co/40x40/E2E8F0/718096?text=U'">
-                            
+                            @if (Auth::user()->photo_profile == null)
+                                <span class="border border-gray-200 rounded-full w-8 h-8 flex items-center justify-center">
+                                    {{ substr(Auth::user()->name, 0, 1) }}
+                                </span>
+                            @else
+                                <img src="{{ asset('storage/profile/' . Auth::user()->photo_profile) }}"
+                                alt="Foto Profil"
+                                class="w-8 h-8 rounded-full object-cover border border-gray-300">
+                            @endif
+
                             <!-- Profile Name (optional) -->
                             <span class="hidden sm:inline text-gray-800 font-medium">{{ Auth::user()->name }}</span>
                             
@@ -103,16 +109,21 @@
                                 <i class="fa-solid fa-user fa-fw"></i>
                                 <span>My Profile</span>
                             </a>
+                            
+                            <!-- Adopsiku -->
+                            <a href="{{--  --}}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                                <i class="fa-solid fa-paw fa-fw"></i>
+                                <span>Adopsiku</span>
+                            </a>
 
+                            <hr class="border my-2 border-gray-100">
                             @if(Auth::user()->fk_role == '1')
                                 <!-- Admin Page -->
                                 <a href="{{ route('admin.dashboard.index', Auth::user()->id) }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
-                                    <i class="fa-solid fa-user-tie fa-fw"></i>
+                                    <i class="fa-solid fa-user-gear fa-fw"></i>
                                     <span>Kelola Admin</span>
                                 </a>
                             @endif
-
-                            <div class="border-t border-gray-100 my-1"></div>
 
                             <!-- Logout -->
                             <form method="POST" action="{{ route('logout') }}">

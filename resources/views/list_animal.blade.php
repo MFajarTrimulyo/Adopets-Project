@@ -1,7 +1,5 @@
 @extends('layouts.user-layout')
-
 @section('title', 'Daftar Hewan - AdoPets')
-
 @section('content')
 
 <h2 class="text-center text-3xl font-bold mt-10">Temukan Sahabat Barumu</h2>

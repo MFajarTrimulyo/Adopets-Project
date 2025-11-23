@@ -63,11 +63,15 @@
                 {{-- KOLOM KIRI: FOTO PROFIL --}}
                 <div class="flex flex-col items-center">
                     <div class="relative">
-                        <img src="{{ $user->photo_profile
-                            ? asset('storage/profile/' . $user->photo_profile)
-                            : asset('images/default-user.png') }}"
-                             alt="Foto Profil"
-                             class="w-32 h-32 rounded-full object-cover border border-gray-300">
+                        @if (Auth::user()->photo_profile == null)
+                            <span class="border text-4xl font-bold text-gray-500 border-gray-200 rounded-full w-32 h-32 flex items-center justify-center">
+                                {{ substr(Auth::user()->name, 0, 1) }}
+                            </span>
+                        @else
+                            <img src="{{ asset('storage/profile/' . Auth::user()->photo_profile) }}"
+                            alt="Foto Profil"
+                            class="w-32 h-32 rounded-full object-cover border border-gray-300">
+                        @endif
                     </div>
 
                     <p class="mt-3 text-sm text-gray-500 text-center">
