@@ -119,4 +119,16 @@ class AdoptionsController extends Controller
         // 4. REDIRECT
         return redirect()->route('home')->with('success', 'Permohonan adopsi berhasil dikirim! Kami akan menghubungi Anda segera.');
     }
+
+    public function myAdoptions()
+    {
+        $user = Auth::user();
+        
+        $adoptions = $user->adoptions()
+                        ->with(['animals', 'statuses'])
+                        ->orderBy('created_at', 'desc')
+                        ->get();
+
+        return view('user_page.adopsiku.index', compact('adoptions'));
+    }
 }

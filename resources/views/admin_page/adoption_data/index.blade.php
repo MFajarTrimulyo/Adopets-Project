@@ -27,7 +27,7 @@
             </div>
 
             <div class="overflow-visible min-h-[200px]" style="overflow: visible !important;">
-                <table class="min-w-full divide-y divide-gray-200 mb-8">
+                <table id="adoption-data-tables" class="min-w-full divide-y divide-gray-200 mb-8">
                     <thead>
                         <tr class="bg-blue-50">
                             <th class="px-6 py-4 text-left text-xs font-medium text-blue-800 uppercase tracking-wider rounded-l-lg">ID</th>
@@ -78,9 +78,6 @@
                                 </td>
                             </tr>
                         @endforeach
-                        @if($activeAdoptions->isEmpty())
-                            <tr><td colspan="6" class="px-6 py-8 text-center text-gray-400 text-sm">Tidak ada pengajuan aktif saat ini.</td></tr>
-                        @endif
                     </tbody>
                 </table>
             </div>
@@ -143,9 +140,6 @@
                                 </td>
                             </tr>
                         @endforeach
-                        @if($historyAdoptions->isEmpty())
-                            <tr><td colspan="6" class="px-6 py-8 text-center text-gray-400 text-sm">Belum ada riwayat adopsi.</td></tr>
-                        @endif
                     </tbody>
                 </table>
             </div>

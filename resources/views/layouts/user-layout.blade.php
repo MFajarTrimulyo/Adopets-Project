@@ -114,7 +114,7 @@
                             </a>
                             
                             <!-- Adopsiku -->
-                            <a href="{{--  --}}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
+                            <a href="{{ route('adopsiku') }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
                                 <i class="fa-solid fa-paw fa-fw"></i>
                                 <span>Adopsiku</span>
                             </a>

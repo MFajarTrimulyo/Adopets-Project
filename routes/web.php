@@ -45,6 +45,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/adopsi/form/{id}', [AdoptionsController::class, 'showForm'])->name('adoption.form');
     Route::post('/adopsi/store', [AdoptionsController::class, 'store'])->name('adoption.store');
 
+    // Adopsiku Route
+    Route::get('/adopsiku', [AdoptionsController::class, 'myAdoptions'])->name('adopsiku');
+    
     // Logout
     Route::post('/logout', function (Request $request) {
         Auth::logout();
