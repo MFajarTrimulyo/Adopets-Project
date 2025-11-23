@@ -74,7 +74,7 @@
                                         ? 'bg-blue-50 text-blue-600 font-semibold' 
                                         : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                                 <i class="fa-solid fa-paw fa-fw"></i>
-                                <span>Data Adopsi</span>
+                                <span>Data Pengajuan Adopsi</span>
                             </a>
                             <a href="{{ route('admin.report-data.index') }}" 
                                 class="flex items-center space-x-3 px-4 py-2 rounded-lg

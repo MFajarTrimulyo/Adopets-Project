@@ -10,34 +10,55 @@ use Illuminate\Support\Facades\Auth;
 
 class AdoptionsController extends Controller
 {
-    public function adoption_data(){
+    public function adoption_data()
+    {
+        // 1. Active: Pending (4) & Approved (5)
+        $activeAdoptions = Adoption::with(['users', 'animals', 'statuses'])
+                            ->whereIn('fk_status', [4, 5])
+                            ->orderBy('created_at', 'desc')
+                            ->get();
 
-        $adoptions = Adoption::with('users', 'animals', 'statuses')->get();
-        return view('admin_page.adoption_data.index', compact('adoptions'));
+        // 2. History: Rejected (6) & Completed (7)
+        $historyAdoptions = Adoption::with(['users', 'animals', 'statuses'])
+                            ->whereIn('fk_status', [6, 7])
+                            ->orderBy('updated_at', 'desc') // Ordered by latest change
+                            ->get();
+
+        return view('admin_page.adoption_data.index', compact('activeAdoptions', 'historyAdoptions'));
     }
 
-    public function change_status(Request $request, $id){
-        $status_id = $request->input('status_id');
-        
+    public function change_status(Request $request, $id)
+    {
         $adoption = Adoption::findOrFail($id);
-        
-        $adoption->update(['fk_status' => $status_id]);
+        $adoption->update(['fk_status' => $request->status_id]);
 
-        return redirect()->route('admin.adoption-data.index')->with('success', 'Status Adopsi berhasil diupdate');
+        $animal = Animal::findOrFail($adoption->fk_animal);
+
+        if ($request->status_id == 6) { // Rejected -> Animal Available
+            $animal->update(['fk_status' => 1]);
+        } elseif ($request->status_id == 5) { // Approved -> Animal Adopted
+            $animal->update(['fk_status' => 3]);
+        } elseif ($request->status_id == 4) { // Pending -> Animal Pending
+            $animal->update(['fk_status' => 2]);
+        } elseif ($request->status_id == 7) { // Completed -> Animal Adopted
+             $animal->update(['fk_status' => 3]);
+        }
+
+        return redirect()->back()->with('success', 'Status berhasil diperbarui.');
     }
 
     public function destroy($id)
     {
         $adoption = Adoption::findOrFail($id);
-
-        $animal = Animal::find($adoption->fk_animal);
-        if ($animal && $adoption->fk_status != 5) { // If not approved/completed
-             $animal->update(['fk_status' => 1]); // Set back to Available
+        
+        // If deleting an active request, release the animal
+        if ($adoption->fk_status == 4 || $adoption->fk_status == 5) {
+             $animal = Animal::find($adoption->fk_animal);
+             if($animal) $animal->update(['fk_status' => 1]); 
         }
 
         $adoption->delete();
-
-        return redirect()->back()->with('success', 'Data pengajuan berhasil dihapus.');
+        return redirect()->back()->with('success', 'Data berhasil dihapus.');
     }
 
 

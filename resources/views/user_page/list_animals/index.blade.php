@@ -220,7 +220,7 @@
                             Syarat Adopsi
                         </h3>
                         <ul class="list-disc list-inside text-xs text-blue-700 space-y-1">
-                            <li>Menunjukkan kartu identitas (KTP/SIM)</li>
+                            <li>Menunjukkan kartu identitas (KTP/SIM) ketika penjemputan</li>
                             <li>Lingkungan rumah aman dan layak</li>
                             <li>Bersedia disurvey oleh tim AdoPets</li>
                         </ul>
