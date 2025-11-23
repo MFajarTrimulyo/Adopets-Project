@@ -10,18 +10,117 @@
         </div>
     @endif
 
+    {{-- SECTION 1: ACTIVE REPORTS (Waiting / In Progress) --}}
     <div class="grid grid-cols-1 mt-8 gap-4">
         <div class="grid grid-cols-1 gap-1 w-auto p-6 text-black bg-white shadow-md rounded-xl border border-gray-100">
             
             <div class="flex justify-between items-center mb-6">
                 <div>
-                    <h1 class="text-2xl font-semibold text-gray-800">Laporan Masuk</h1>
-                    <p class="text-sm text-gray-500 mt-1">Laporan hewan terlantar dari masyarakat.</p>
+                    <h1 class="text-2xl font-semibold text-gray-800">Laporan Aktif</h1>
+                    <p class="text-sm text-gray-500 mt-1">Laporan yang memerlukan tindakan segera dari petugas.</p>
                 </div>
             </div>
 
-            <div class="overflow-visible min-h-[400px]" style="overflow: visible !important;">
-                <table id="report-data-tables" class="min-w-full divide-y divide-gray-200">
+            <div class="overflow-visible min-h-[200px]" style="overflow: visible !important;">
+                {{-- NOTE: Using a generic class here, or a unique ID if needed --}}
+                <table id="report-data-tables" class="min-w-full divide-y divide-gray-200 mb-8">
+                    <thead>
+                        <tr class="bg-blue-50">
+                            <th class="px-6 py-4 text-left text-xs font-medium text-blue-800 uppercase tracking-wider rounded-l-lg">Pelapor</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-blue-800 uppercase tracking-wider">Foto/Lokasi</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-blue-800 uppercase tracking-wider">Tanggal</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-blue-800 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-blue-800 uppercase tracking-wider">Keterangan</th>
+                            <th class="px-6 py-4 text-right text-xs font-medium text-blue-800 uppercase tracking-wider w-20 rounded-r-lg">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-100">
+                        @foreach ($activeReports as $report)
+                            <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex flex-col">
+                                        <span class="text-sm font-medium text-gray-900">{{ $report->users->name }}</span>
+                                        <span class="text-xs text-gray-500">{{ $report->users->email }}</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="h-10 w-10 rounded bg-gray-100 overflow-hidden mr-3 border border-gray-200 group relative">
+                                            <img src="{{ asset('storage/reports/'.$report->photo) }}" class="h-full w-full object-cover">
+                                        </div>
+                                        <a href="https://www.google.com/maps/search/?api=1&query={{ $report->location }}" target="_blank" class="text-xs text-blue-600 hover:underline font-medium">
+                                            <i class="fa-solid fa-map-location-dot mr-1"></i> Buka Maps
+                                        </a>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                                    {{ \Carbon\Carbon::parse($report->reported_at)->format('d M Y') }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    @php
+                                        $statusConfig = [
+                                            8 => ['bg' => 'bg-red-50 text-red-700 border-red-200', 'icon' => 'fa-bell'],
+                                            9 => ['bg' => 'bg-yellow-50 text-yellow-700 border-yellow-200', 'icon' => 'fa-person-running'],
+                                        ];
+                                        $current = $statusConfig[$report->statuses->id_status] ?? ['bg' => 'bg-gray-50', 'icon' => 'fa-question'];
+                                    @endphp
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border {{ $current['bg'] }}">
+                                        <i class="fa-solid {{ $current['icon'] }} mr-1.5 opacity-75"></i>
+                                        {{ $report->statuses->name_status }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">
+                                    "{{ Str::limit($report->information, 20) }}"
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right relative">
+                                    <div class="relative inline-block text-left">
+                                        <button type="button" class="action-dropdown-toggle p-2 rounded-lg text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition focus:outline-none">
+                                            <i class="fa-solid fa-ellipsis text-lg"></i>
+                                        </button>
+                                        <div class="action-dropdown-menu hidden absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-2xl z-50 border border-gray-100 origin-top-right">
+                                            @if ($report->fk_status != 10)
+                                                <a href="{{ route('admin.animal-data.create-from-report', $report->id_report) }}" 
+                                                   class="flex w-full items-center px-4 py-2 text-sm text-white bg-blue-600 hover:bg-blue-700 rounded-t-xl">
+                                                    <i class="fa-solid fa-plus-circle w-6"></i> Proses Jadi Hewan
+                                                </a>
+                                            @endif
+                                            
+                                            <div class="px-4 py-3 border-b border-gray-100 bg-gray-50 rounded-t-xl">
+                                                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Update Status</p>
+                                            </div>
+                                            
+                                            <form action="{{ route('admin.report-data.change-status', ['id' => $report->id_report]) }}" method="post" class="p-1">
+                                                @csrf 
+                                                <button type="submit" name="status_id" value="8" class="flex w-full items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-lg">Waiting</button>
+                                                <button type="submit" name="status_id" value="9" class="flex w-full items-center px-4 py-2 text-sm text-gray-700 hover:bg-yellow-50 hover:text-yellow-700 rounded-lg">In Progress</button>
+                                                <button type="submit" name="status_id" value="10" class="flex w-full items-center px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-700 rounded-lg">Resolved</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="h-px bg-gray-300 w-full my-6"></div>
+
+    {{-- SECTION 2: HISTORY REPORTS (Resolved) --}}
+    <div class="grid grid-cols-1 mt-8 gap-4 mb-10">
+        <div class="grid grid-cols-1 gap-1 w-auto p-6 text-black bg-white shadow-md rounded-xl border border-gray-100">
+            
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h1 class="text-xl font-semibold text-gray-600">Riwayat Laporan</h1>
+                    <p class="text-sm text-gray-400 mt-1">Laporan yang sudah diselesaikan dan ditutup.</p>
+                </div>
+            </div>
+
+            <div class="overflow-visible min-h-[200px]" style="overflow: visible !important;">
+                <table id="report-history-tables" class="min-w-full divide-y divide-gray-200">
                     <thead>
                         <tr class="bg-gray-50">
                             <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider rounded-l-lg">Pelapor</th>
@@ -33,15 +132,14 @@
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-100">
-                        @foreach ($reports as $report)
-                            <tr class="hover:bg-gray-50 transition-colors duration-200">
+                        @foreach ($historyReports as $report)
+                            <tr class="hover:bg-gray-50 transition-colors duration-200 opacity-90">
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex flex-col">
                                         <span class="text-sm font-medium text-gray-900">{{ $report->users->name }}</span>
                                         <span class="text-xs text-gray-500">{{ $report->users->email }}</span>
                                     </div>
                                 </td>
-
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center">
                                         <div class="h-10 w-10 rounded bg-gray-100 overflow-hidden mr-3 border border-gray-200 group relative">
@@ -52,47 +150,35 @@
                                         </a>
                                     </div>
                                 </td>
-
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
                                     {{ \Carbon\Carbon::parse($report->reported_at)->format('d M Y') }}
                                 </td>
-
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     @php
+                                        // Only showing Resolved status for history
                                         $statusConfig = [
-                                            8 => ['bg' => 'bg-red-50 text-red-700 border-red-200', 'icon' => 'fa-bell'],
-                                            9 => ['bg' => 'bg-yellow-50 text-yellow-700 border-yellow-200', 'icon' => 'fa-person-running'],
                                             10 => ['bg' => 'bg-green-50 text-green-700 border-green-200', 'icon' => 'fa-check-double'],
                                         ];
-                                        $current = $statusConfig[$report->statuses->id_status] ?? $statusConfig[8];
+                                        $current = $statusConfig[$report->statuses->id_status] ?? ['bg' => 'bg-gray-50', 'icon' => 'fa-question'];
                                     @endphp
                                     <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border {{ $current['bg'] }}">
                                         <i class="fa-solid {{ $current['icon'] }} mr-1.5 opacity-75"></i>
                                         {{ $report->statuses->name_status }}
                                     </span>
                                 </td>
-
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">
                                     "{{ Str::limit($report->information, 20) }}"
                                 </td>
-
                                 <td class="px-6 py-4 whitespace-nowrap text-right relative">
+                                    {{-- History actions: just delete (no status change buttons here) --}}
                                     <div class="relative inline-block text-left">
-                                        <button type="button" class="action-dropdown-toggle p-2 rounded-lg text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition focus:outline-none">
-                                            <i class="fa-solid fa-ellipsis text-lg"></i>
-                                        </button>
-
-                                        <div class="action-dropdown-menu hidden absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-2xl z-50 border border-gray-100 origin-top-right">
-                                            <div class="px-4 py-3 border-b border-gray-100 bg-gray-50 rounded-t-xl">
-                                                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Update Status</p>
-                                            </div>
-                                            <form action="{{ route('admin.report-data.change-status', ['id' => $report->id_report]) }}" method="post" class="p-1">
-                                                @csrf 
-                                                <button type="submit" name="status_id" value="8" class="flex w-full items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700 rounded-lg">Waiting</button>
-                                                <button type="submit" name="status_id" value="9" class="flex w-full items-center px-4 py-2 text-sm text-gray-700 hover:bg-yellow-50 hover:text-yellow-700 rounded-lg">In Progress</button>
-                                                <button type="submit" name="status_id" value="10" class="flex w-full items-center px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-700 rounded-lg">Resolved</button>
-                                            </form>
-                                        </div>
+                                        <form action="{{ route('admin.report-data.change-status', ['id' => $report->id_report]) }}" method="post" onsubmit="return confirm('Hapus permanen laporan ini?')">
+                                            @csrf 
+                                            @method('DELETE') {{-- Assuming you added a destroy route --}}
+                                            <button type="submit" class="p-2 rounded-lg text-red-400 hover:text-red-700 hover:bg-red-50 transition focus:outline-none">
+                                                <i class="fa-regular fa-trash-can text-lg"></i>
+                                            </button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>

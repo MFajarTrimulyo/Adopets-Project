@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Animal;
 use App\Models\AnimalType;
+use App\Models\Report;
 use App\Models\Status;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -39,6 +40,13 @@ class AnimalsController extends Controller
         }
 
         Animal::create($validated);
+
+        if ($request->report_id) {
+            $report = Report::find($request->report_id);
+            if ($report) {
+                $report->update(['fk_status' => 10]); // Mark Report as Resolved
+            }
+        }
 
         return redirect()->route('admin.animal-data.index')->with('success', 'Data Hewan berhasil ditambahkan');
     }
@@ -97,5 +105,18 @@ class AnimalsController extends Controller
         $animal->update(['fk_status' => $status_id]);
 
         return redirect()->route('admin.animal-data.index')->with('success', 'Status Hewan berhasil diupdate');
+    }
+
+    public function createFromReport($reportId)
+    {
+        $report = Report::with(['users', 'animal_types'])->findOrFail($reportId);
+        $types = AnimalType::all(); 
+        $statuses = Status::all()->where('name_table', 'pets');  
+        
+        if ($report->fk_status == 8) {
+            $report->update(['fk_status' => 9]);
+        }
+        
+        return view('admin_page.animal_data.create', compact('report', 'types', 'statuses'));
     }
 }

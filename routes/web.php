@@ -19,7 +19,6 @@ Route::get('/', function () {
 Route::get('/home', [UserController::class, 'home'])->name('home');
 Route::get('/daftar-hewan', [UserController::class, 'listAnimal'])->name('daftar.hewan');
 Route::get('/about_us', [UserController::class, 'aboutUs'])->name('about.us');
-Route::get('/pelaporan', [UserController::class, 'pelaporan'])->name('pelaporan');
 
 
 // Guest Page
@@ -48,6 +47,10 @@ Route::middleware('auth')->group(function () {
     // Adopsiku Route
     Route::get('/adopsiku', [AdoptionsController::class, 'myAdoptions'])->name('adopsiku');
     
+    // Pelaporan
+    Route::get('/pelaporan', [ReportsController::class, 'create'])->name('pelaporan');
+    Route::post('/pelaporan', [ReportsController::class, 'store'])->name('pelaporan.store');
+
     // Logout
     Route::post('/logout', function (Request $request) {
         Auth::logout();
@@ -89,6 +92,8 @@ Route::middleware('hakakses:Admin')->prefix('admin')->group(function (){
     Route::put('/animal-data/{id}', [AnimalsController::class, 'update'])->name('admin.animal-data.update');
     Route::delete('/animal-data/{id}', [AnimalsController::class, 'destroy'])->name('admin.animal-data.destroy');
     Route::post('/animal-data/change-status/{id}', [AnimalsController::class, 'change_status'])->name('admin.animal-data.change-status');
+    // Tambah Animal Laporan
+    Route::get('/animal-data/create/report/{reportId}', [App\Http\Controllers\AnimalsController::class, 'createFromReport'])->name('admin.animal-data.create-from-report');
 
     // Adoption Data
     Route::get('/adoption-data', [AdoptionsController::class, 'adoption_data'])->name('admin.adoption-data.index');

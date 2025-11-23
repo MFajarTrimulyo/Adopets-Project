@@ -18,6 +18,7 @@ class AnimalTypeSeeder extends Seeder
         DB::table('animal_types')->insert([
             ['name_type' => 'Kucing', 'created_at' => $now, 'updated_at' => $now],
             ['name_type' => 'Anjing', 'created_at' => $now, 'updated_at' => $now],
+            ['name_type' => 'Lainnya', 'created_at' => $now, 'updated_at' => $now],
         ]);
     }
 }

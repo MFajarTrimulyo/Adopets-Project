@@ -91,7 +91,19 @@ $(function() {
         new DataTable('#report-data-tables', {
             responsive: true,
             language: {
-                emptyTable: "Belum ada data Laporan.",
+                emptyTable: "Belum ada data laporan aktif.",
+                search: "Cari:",
+                lengthMenu: "Tampilkan _MENU_ data",
+                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+            }
+        });
+    }
+
+    if ($('#report-history-tables').length) {
+        new DataTable('#report-history-tables', {
+            responsive: true,
+            language: {
+                emptyTable: "Belum ada riwayat Laporan.",
                 search: "Cari:",
                 lengthMenu: "Tampilkan _MENU_ data",
                 info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",

@@ -38,7 +38,7 @@
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-100">
-                        @foreach ($animalTypes as $index => $type)
+                        @foreach ($animal_types as $type)
                             <tr class="hover:bg-gray-50 transition-colors duration-200">
                                 
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">

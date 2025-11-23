@@ -2,14 +2,27 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AnimalType;
 use App\Models\Report;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ReportsController extends Controller
 {
     public function report_data(){
-        $reports = Report::with('animal_types', 'users', 'statuses')->latest()->paginate(10);
-        return view('admin_page.report_data.index', compact('reports'));
+        // 1. Fetch Active Reports (Waiting/In Progress: IDs 8, 9)
+        $activeReports = Report::with(['users', 'animal_types', 'statuses'])
+                            ->whereIn('fk_status', [8, 9])
+                            ->orderBy('reported_at', 'desc')
+                            ->get();
+
+        // 2. Fetch History Reports (Resolved: ID 10)
+        $historyReports = Report::with(['users', 'animal_types', 'statuses'])
+                            ->where('fk_status', 10)
+                            ->orderBy('reported_at', 'desc')
+                            ->get();
+
+        return view('admin_page.report_data.index', compact('activeReports', 'historyReports'));
     }
 
     public function change_status(Request $request, $id){
@@ -20,5 +33,43 @@ class ReportsController extends Controller
         $report->update(['fk_status' => $status_id]);
 
         return redirect()->route('admin.report-data.index')->with('success', 'Status Laporan berhasil diupdate');
+    }
+
+
+
+    // Kirim Laporan User
+    public function create()
+    {
+        $animalTypes = AnimalType::all();
+        return view('user_page.pelaporan.index', compact('animalTypes'));
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'photo' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'fk_animal_type' => 'required',
+            'information' => 'required',
+            'latitude' => 'required', // Hidden input
+            'longitude' => 'required', // Hidden input
+        ]);
+
+        // Handle File Upload
+        $path = $request->file('photo')->store('reports', 'public');
+
+        $locationString = $request->latitude . ',' . $request->longitude;
+
+        // Create Report
+        Report::create([
+            'fk_user_id' => Auth::id(),
+            'photo' => basename($path),
+            'fk_animal_type' => $request->fk_animal_type,
+            'information' => $request->information,
+            'location' => $locationString,
+            'reported_at' => now(),
+            'fk_status' => 8, // ID 8 = Waiting
+        ]);
+
+        return redirect()->route('home')->with('success', 'Laporan berhasil dikirim! Terima kasih atas kepedulian Anda.');
     }
 }

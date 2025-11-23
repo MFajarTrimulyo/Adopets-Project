@@ -8,6 +8,9 @@
         <form action="{{ route('admin.animal-data.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             
+            {{-- Hidden Input to link back to the Report --}}
+            <input type="hidden" name="report_id" value="{{ $report->id_report }}">
+            
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700">Nama Hewan</label>

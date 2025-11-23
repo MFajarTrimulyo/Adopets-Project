@@ -31,13 +31,6 @@ class UserController extends Controller
 
         return view('user_page.list_animals.index', compact('groupedAnimals', 'allRaces'));
     }
-
-    public function pelaporan()
-    {
-        return view('user_page.pelaporan.index', [
-            'title' => 'pelaporan'
-        ]);
-    }
 }
 
 
