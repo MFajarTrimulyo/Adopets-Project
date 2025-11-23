@@ -26,25 +26,77 @@ $(function() {
     }
 
     if ($('#user-data-tables').length) {
-        new DataTable('#user-data-tables', {});
+        new DataTable('#user-data-tables', {
+            responsive: true,
+            language: {
+                emptyTable: "Belum ada data user.",
+                search: "Cari:",
+                lengthMenu: "Tampilkan _MENU_ data",
+                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+            }
+        });
     }
 
     if ($('#animal-data-tables').length) {
-        new DataTable('#animal-data-tables', {});
+        new DataTable('#animal-data-tables', {
+            responsive: true,
+            language: {
+                emptyTable: "Belum ada data hewan.",
+                search: "Cari:",
+                lengthMenu: "Tampilkan _MENU_ data",
+                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+            }
+        });
     }
     
     if ($('#animal-type-data-tables').length) {
         new DataTable('#animal-type-data-tables', {
             lengthChange: false,
+            responsive: true,
+            language: {
+                emptyTable: "Belum ada data jenis hewan.",
+                search: "Cari:",
+                lengthMenu: "Tampilkan _MENU_ data",
+                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+            }
         });
     }
 
     if ($('#adoption-data-tables').length) {
-        new DataTable('#adoption-data-tables', {});
+        new DataTable('#adoption-data-tables', {
+            responsive: true,
+            // Optional: Customize the empty message here
+            language: {
+                emptyTable: "Tidak ada pengajuan aktif saat ini.",
+                search: "Cari:",
+                lengthMenu: "Tampilkan _MENU_ data",
+                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+            }
+        });
+    }
+    
+    if ($('#history-data-tables').length) {
+        new DataTable('#history-data-tables', {
+            responsive: true,
+            language: {
+                emptyTable: "Belum ada riwayat adopsi.",
+                search: "Cari:",
+                lengthMenu: "Tampilkan _MENU_ data",
+                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+            }
+        });
     }
 
     if ($('#report-data-tables').length) {
-        new DataTable('#report-data-tables', {});
+        new DataTable('#report-data-tables', {
+            responsive: true,
+            language: {
+                emptyTable: "Belum ada data Laporan.",
+                search: "Cari:",
+                lengthMenu: "Tampilkan _MENU_ data",
+                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+            }
+        });
     }
 
 
