@@ -13,7 +13,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->char('id_user', 10)->primary();
+            $table->char('id_user', 20)->primary();
             $table->string('photo_profile')->nullable();
             $table->string('name');
             $table->string('email')->unique();

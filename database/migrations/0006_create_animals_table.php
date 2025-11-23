@@ -13,7 +13,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('animals', function (Blueprint $table) {
-            $table->char('id_animal', 10)->primary();
+            $table->char('id_animal', 20)->primary();
             $table->string('foto');
             $table->string('name');
             $table->foreignId('fk_animal_type');

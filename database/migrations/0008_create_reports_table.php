@@ -14,7 +14,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('reports', function (Blueprint $table) {
-            $table->char('id_report', 10)->primary();
+            $table->char('id_report', 20)->primary();
             $table->string('photo');
             $table->char('fk_user_id');
             $table->foreignId('fk_animal_type');
