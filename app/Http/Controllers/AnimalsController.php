@@ -30,7 +30,7 @@ class AnimalsController extends Controller
             'age' => 'required|string',
             'gender' => 'required|in:jantan,betina',
             'description' => 'required',
-            'fk_status' => 'required',
+            'fk_status' => 'required' ?? 1,
         ]);
 
         if ($request->hasFile('foto')) {
