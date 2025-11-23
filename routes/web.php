@@ -11,7 +11,50 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 
-// Halaman Admin
+// Public Page
+Route::get('/', function () {
+    return redirect('/home');
+});
+
+Route::get('/home', [UserController::class, 'home'])->name('home');
+Route::get('/daftar-hewan', [UserController::class, 'listAnimal'])->name('daftar.hewan');
+Route::get('/about_us', [UserController::class, 'aboutUs'])->name('about.us');
+Route::get('/pelaporan', [UserController::class, 'pelaporan'])->name('pelaporan');
+
+
+// Guest Page
+Route::middleware('guest')->group(function(){
+    // LOGIN
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+    
+    // REGISTER
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+});
+
+
+// Auth Page
+Route::middleware('auth')->group(function () {
+    
+    // Profile
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+    
+    // Adopsi
+    Route::get('/adopsi/form/{id}', [AdoptionsController::class, 'showForm'])->name('adoption.form');
+    Route::post('/adopsi/store', [AdoptionsController::class, 'store'])->name('adoption.store');
+
+    // Logout
+    Route::post('/logout', function (Request $request) {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect('/home');
+    })->name('logout');
+});
+
+// Admin Page
 Route::middleware('hakakses:Admin')->prefix('admin')->group(function (){
     Route::redirect('/', 'admin/dashboard');
     Route::get('/dashboard', [AdminPetugasController::class, 'dashboard'])->name('admin.dashboard.index');
@@ -51,41 +94,5 @@ Route::middleware('hakakses:Admin')->prefix('admin')->group(function (){
     // Report Data
     Route::get('/report-data', [ReportsController::class, 'report_data'])->name('admin.report-data.index');
     Route::post('/report-data/change-status/{id}', [ReportsController::class, 'change_status'])->name('admin.report-data.change-status');
-
 });
-
-// Halaman utama
-Route::get('/', function () {
-    return redirect('/home');
-});
-
-// LOGIN
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-
-// REGISTER
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.post');
-
-// USER
-Route::get('/home', [UserController::class, 'home'])->name('home');
-Route::get('/daftar-hewan', [UserController::class, 'listAnimal'])->name('daftar.hewan');
-
-
-Route::get('/about_us', [UserController::class, 'aboutUs'])->name('about.us');
-Route::get('/pelaporan', [UserController::class, 'pelaporan'])->name('pelaporan');
-
-Route::middleware('auth')->group(function () {
-    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
-});
-
-Route::post('/logout', function (Request $request) {
-    Auth::logout();
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
-    return redirect('/home');
-})->name('logout');
-
-
 
