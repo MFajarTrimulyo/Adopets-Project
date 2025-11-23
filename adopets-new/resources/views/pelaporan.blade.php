@@ -1,153 +1,120 @@
-<!DOCTYPE html>
-<html lang="en" class="overflow-hidden">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - AdoPets</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/user.js'])
-</head>
+@extends('layouts.user-layout')
 
-<body class="bg-white text-gray-800 overflow-hidden">
+@section('title', 'Pelaporan - AdoPets')
 
-    <!-- NAVBAR -->
-    <nav class="w-full flex items-center justify-between px-10 py-4">
-        <div class="flex items-center gap-2">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-10">
-            <span class="font-bold text-xl">AdoPets</span>
-        </div>
+@section('content')
 
-        <ul class="hidden md:flex text-right gap-6 text-sm font-medium">
-            <li><a href="{{ route('home') }}" class="hover:text-gray-600">Home</a></li>
-            <li><a href="{{ route('about.us') }}" class="hover:text-gray-600">Tentang kami</a></li>
-            <li><a href="#" class="hover:text-gray-600">Daftar hewan</a></li>
-            <li><a href="{{ route('pelaporan') }}" class="hover:bg-gray-300 bg-gray-800 hover:bg-gray-500 text-white rounded-full px-4 py-1">Pelaporan</a></li>
-            <li><a href="#" class="hover:text-gray-600">Informasi</a></li>
-        </ul>
+<div class="w-full flex flex-col items-center px-4 md:px-0 py-10">
 
-        <div class="flex gap-3 items-center">
-            @guest
-                <a href="{{ route('login') }}" id="loginBtn"
-                    class="px-4 py-1 rounded-full border text-sm bg-white text-gray-800 transition-colors duration-300">
-                    Log in
-                </a>
+    <!-- TITLE -->
+    <div class="text-center mb-8">
+        <h1 class="text-2xl md:text-3xl font-bold">Laporkan Hewan Terlantar</h1>
+        <p class="text-gray-500 mt-2 text-sm md:text-base">
+            Bantu kami menyelamatkan hewan yang membutuhkan rumah dan perawatan
+        </p>
+    </div>
 
-                <a href="{{ route('register') }}" id="signupBtn"
-                    class="px-4 py-1 rounded-full border text-sm bg-gray-800 text-white transition-colors duration-300 hover:bg-gray-700">
-                    Sign up
-                </a>
-            @endguest
+    <!-- CARD -->
+    <div class="w-full max-w-5xl bg-white rounded-3xl shadow-lg p-4 md:p-8">
 
-            @auth
-                <div class="relative">
-                    <button id="profileMenuBtn" class="flex items-center">
-                        <span class="text-1xl text-gray-700 mr-2">Hi, {{ Auth::user()->username }}</span>
+        <div class="grid grid-cols-1 md:grid-cols-[30%_70%] gap-6">
 
-                        <img src="{{ Auth::user()->photo_profile
-                                ? asset('storage/profile/' . Auth::user()->photo_profile)
-                                : asset('images/default-user.png') }}"
-                            class="w-10 h-10 rounded-full object-cover border cursor-pointer">
-                    </button>
-
-                    <div id="profileMenu"
-                        class="hidden absolute right-0 top-full mt-2 w-60 bg-white border border-gray-200 shadow-lg rounded-xl py-3 z-50">
-                        <div class="px-4 pb-3 border-b">
-                            <p class="font-semibold text-sm">{{ Auth::user()->name }}</p>
-                            <p class="text-xs text-gray-500">{{ Auth::user()->email }}</p>
-                        </div>
-
-                        <a href="{{ route('profile.edit') }}"
-                            class="block px-4 py-2 text-sm hover:bg-gray-100">
-                            Edit Profil
-                        </a>
-
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit"
-                                class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-100">
-                                Logout
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            @endauth
-        </div>
-    </nav>
-
-    <!-- SECTION UTAMA (Desain seperti gambar pelaporan) -->
-    <div class="w-full flex flex-col md:flex-row items-center justify-center px-10 py-10 gap-10">
-
-        <!-- Gambar Hewan -->
-        <div class="flex-1 flex justify-center">
-            <img src="{{ asset('images/cathome.png') }}"
-                 alt="Kucing"
-                 class="w-[350px] md:w-[420px] object-contain drop-shadow-lg">
-        </div>
-
-        <!-- Box Form / Konten -->
-        <div class="flex-1 w-full bg-white border shadow-xl p-8 rounded-3xl">
-
-            <!-- Title -->
-            <div class="text-center mb-6">
-                <h1 class="text-3xl md:text-4xl font-bold">Laporkan Hewan Terlantar</h1>
-                <p class="text-gray-500 mt-2">
-                    Bantu kami menyelamatkan hewan yang membutuhkan rumah dan perawatan
-                </p>
+            <!-- GAMBAR -->
+            <div class="flex items-center justify-center">
+                <img src="{{ asset('images/catreport.jpeg') }}"
+                     alt="Kucing"
+                     class="max-h-[280px] object-contain">
             </div>
 
             <!-- FORM -->
-            <form action="#" method="POST" enctype="multipart/form-data" class="space-y-4">
-                @csrf
+            <div class="flex flex-col">
 
-                <!-- Baris 1 -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label class="text-sm font-semibold">Jenis Hewan</label>
-                        <input type="text" class="w-full p-2 border rounded-xl" placeholder="Kucing / Anjing">
-                    </div>
+                <!-- FORM SCROLL -->
+                <div class="space-y-4 max-h-[350px] overflow-y-auto pr-2 custom-scroll">
 
-                    <div>
-                        <label class="text-sm font-semibold">Foto Hewan</label>
-                        <input type="file" class="w-full p-2 border rounded-xl bg-gray-50">
-                    </div>
+                    <form action="#" method="POST" enctype="multipart/form-data" class="space-y-4">
+                        @csrf
+
+                        <!-- BARIS 1 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-sm font-semibold">Jenis Hewan</label>
+                                <input type="text"
+                                       class="w-full h-11 px-3 border rounded-xl text-sm"
+                                       placeholder="Kucing / Anjing">
+                            </div>
+
+                            <div>
+                                <label class="text-sm font-semibold">Jenis Hewan</label>
+                                <input type="text"
+                                       class="w-full h-11 px-3 border rounded-xl text-sm"
+                                       placeholder="Kucing kampung / Persia">
+                            </div>
+                        </div>
+
+                        <!-- BARIS 2 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+                            <div>
+                                <label class="text-sm font-semibold">Warna / Ciri-ciri</label>
+                                <input type="text"
+                                       class="w-full h-11 px-3 border rounded-xl text-sm"
+                                       placeholder="Putih, belang, dll">
+                            </div>
+
+                            <!-- UPLOAD FOTO (LURUS & SAMA TINGGI) -->
+                            <div>
+                                <label class="text-sm font-semibold">Foto Hewan</label>
+
+                                <label
+                                    class="mt-1 w-full h-11 border rounded-xl
+                                           flex items-center justify-between px-3 cursor-pointer
+                                           hover:bg-gray-100 transition">
+
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-image text-gray-400 text-lg"></i>
+                                        <span class="text-gray-500 text-sm">Upload foto</span>
+                                    </div>
+
+                                    <span class="text-gray-400 text-xs">Browse</span>
+
+                                    <input type="file" name="foto" class="hidden">
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <!-- DESKRIPSI -->
+                        <div>
+                            <label class="text-sm font-semibold">Deskripsi Hewan</label>
+                            <textarea
+                                class="w-full p-3 border rounded-xl text-sm"
+                                rows="3"
+                                placeholder="Hewan tampak sakit / luka / ketakutan"></textarea>
+                        </div>
+
+                        <!-- MAP -->
+                        <div>
+                            <label class="text-sm font-semibold">Lokasi Penemuan</label>
+                            <div class="w-full h-40 md:h-44 border rounded-xl overflow-hidden">
+                                <iframe
+                                    src="https://maps.google.com/maps?q=Universitas%20Negeri%20Malang&z=15&output=embed"
+                                    class="w-full h-full"></iframe>
+                            </div>
+                        </div>
+
+                    </form>
                 </div>
 
-                <!-- Baris 2 -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label class="text-sm font-semibold">Warna / Ciri-ciri</label>
-                        <input type="text" class="w-full p-2 border rounded-xl" placeholder="Putih, belang, dll">
-                    </div>
-
-                    <div>
-                        <label class="text-sm font-semibold">Jenis Hewan</label>
-                        <input type="text" class="w-full p-2 border rounded-xl" placeholder="Kucing kampung / Persia">
-                    </div>
-                </div>
-
-                <!-- Deskripsi -->
-                <div>
-                    <label class="text-sm font-semibold">Deskripsi Hewan</label>
-                    <textarea class="w-full p-3 border rounded-xl" rows="3"
-                              placeholder="Hewan tampak sakit / luka / ketakutan"></textarea>
-                </div>
-
-                <!-- Map -->
-                <div>
-                    <label class="text-sm font-semibold">Lokasi Penemuan</label>
-                    <div class="w-full h-56 border rounded-xl overflow-hidden">
-                        <iframe src="https://maps.google.com/maps?q=Universitas%20Negeri%20Malang&z=15&output=embed"
-                                class="w-full h-full"></iframe>
-                    </div>
-                </div>
-
-                <!-- Button -->
-                <button class="w-full py-3 rounded-full bg-gray-800 text-white font-semibold hover:bg-black transition">
+                <!-- BUTTON -->
+                <button
+                    class="w-full mt-4 py-3 rounded-full bg-gray-800 text-white text-sm md:text-base font-semibold hover:bg-black transition">
                     Kirim Laporan
                 </button>
-            </form>
 
+            </div>
         </div>
     </div>
+</div>
 
-</body>
-</html>
+@endsection

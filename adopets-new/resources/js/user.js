@@ -54,4 +54,126 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
+    // ===================== FILTER DAFTAR HEWAN =====================
+    const hewanSelect = document.getElementById("hewanSelect");
+    const rasSelect   = document.getElementById("rasSelect");
+    const btnFilter   = document.getElementById("btnFilter");
+    const cards       = document.querySelectorAll(".animal-card");
+
+    const titleKucing = document.getElementById("titleKucing");
+    const subKucing   = document.getElementById("subKucing");
+    const containerKucing = document.getElementById("containerKucing");
+
+    const titleAnjing = document.getElementById("titleAnjing");
+    const subAnjing   = document.getElementById("subAnjing");
+    const containerAnjing = document.getElementById("containerAnjing");
+
+    // Hanya jalan kalau elemen-elemen ini ada (berarti di halaman daftar hewan)
+    if (hewanSelect && rasSelect && btnFilter && cards.length > 0) {
+
+        const rasData = {
+            kucing: ["Anggora","Persia","British Short Hair","Maine Coon"],
+            anjing: ["Bulldog","Husky","Pomeranian","Shiba Inu"],
+            burung: ["Lovebird","Kenari","Beo"],
+            lainnya: ["Tidak ada data"]
+        };
+
+        hewanSelect.addEventListener("change", function() {
+            const hewan = this.value;
+            rasSelect.innerHTML = "<option value=''>Pilih Ras</option>";
+
+            if (rasData[hewan]) {
+                rasData[hewan].forEach(r => {
+                    rasSelect.innerHTML += `<option value="${r.toLowerCase()}">${r}</option>`;
+                });
+            }
+        });
+
+        btnFilter.addEventListener("click", filterCards);
+
+        function filterCards() {
+            const hewan = hewanSelect.value.toLowerCase();
+            const ras   = rasSelect.value.toLowerCase();
+
+            let adaKucing = false;
+            let adaAnjing = false;
+
+            cards.forEach(card => {
+                const h = card.dataset.hewan;
+                const r = card.dataset.ras;
+
+                const cocokHewan = !hewan || hewan === h;
+                const cocokRas   = !ras || ras === r;
+
+                const tampil = cocokHewan && cocokRas;
+
+                card.style.display = tampil ? "block" : "none";
+
+                if (tampil && h === "kucing") adaKucing = true;
+                if (tampil && h === "anjing") adaAnjing = true;
+            });
+
+            if (!hewan && !ras) {
+                tampilkanSemua();
+                return;
+            }
+
+            if (titleKucing)  titleKucing.style.display = adaKucing ? "block" : "none";
+            if (subKucing)    subKucing.style.display   = adaKucing ? "block" : "none";
+            if (containerKucing) containerKucing.style.display = adaKucing ? "flex" : "none";
+
+            if (titleAnjing)  titleAnjing.style.display = adaAnjing ? "block" : "none";
+            if (subAnjing)    subAnjing.style.display   = adaAnjing ? "block" : "none";
+            if (containerAnjing) containerAnjing.style.display = adaAnjing ? "flex" : "none";
+        }
+
+        function tampilkanSemua() {
+            cards.forEach(card => card.style.display = "block");
+
+            if (titleKucing)  titleKucing.style.display = "block";
+            if (subKucing)    subKucing.style.display = "block";
+            if (containerKucing) containerKucing.style.display = "flex";
+
+            if (titleAnjing)  titleAnjing.style.display = "block";
+            if (subAnjing)    subAnjing.style.display = "block";
+            if (containerAnjing) containerAnjing.style.display = "flex";
+        }
+    }
+
+    // ===================== MODAL DETAIL HEWAN =====================
+    const modal = document.getElementById("modalDetail");
+    const modalClose = document.getElementById("modalClose");
+    const modalNama = document.getElementById("modalNama");
+    const modalUmur = document.getElementById("modalUmur");
+    const modalJk = document.getElementById("modalJk");
+    const modalRas = document.getElementById("modalRas");
+    const modalGambar = document.getElementById("modalGambar");
+    const modalAdopsiBtn = document.getElementById("modalAdopsiBtn");
+
+    if (modal && modalClose && modalNama && modalUmur && modalJk && modalRas && modalGambar && modalAdopsiBtn) {
+        document.querySelectorAll(".btn-detail").forEach(btn => {
+            btn.addEventListener("click", e => {
+                e.preventDefault();
+
+                modalNama.textContent = btn.dataset.nama;
+                modalUmur.textContent = btn.dataset.umur;
+                modalJk.textContent = btn.dataset.jk;
+                modalRas.textContent = btn.dataset.ras;
+                modalGambar.src = btn.dataset.gambar;
+
+                modalAdopsiBtn.href = "/adopsi/" + encodeURIComponent(btn.dataset.nama);
+
+                modal.classList.add("show");
+            });
+        });
+
+        modalClose.addEventListener("click", () => {
+            modal.classList.remove("show");
+        });
+
+        modal.addEventListener("click", e => {
+            if (e.target === modal) modal.classList.remove("show");
+        });
+    }
 });
