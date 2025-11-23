@@ -5,27 +5,78 @@
 <h2 class="text-center text-3xl font-bold mt-10">Temukan Sahabat Barumu</h2>
 <p class="text-center text-gray-600 mt-2">Jelajahi hewan-hewan yang siap diadopsi</p>
 
+{{-- FILTER SECTION --}}
 <div class="w-full flex justify-center mt-8 px-4">
-    <div class="bg-white shadow-lg border border-gray-100 rounded-2xl p-5 w-full max-w-3xl">
-        <div class="flex flex-col sm:flex-row gap-4">
-            <select id="hewanSelect" class="w-full sm:w-1/2 border border-gray-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-gray-800 focus:border-gray-800 outline-none transition">
-                <option value="all">Semua Hewan</option>
-                @foreach($groupedAnimals as $type => $animals)
-                    <option value="{{ strtolower($type) }}">{{ ucfirst($type) }}</option>
-                @endforeach
-            </select>
+    <div class="bg-white shadow-lg border border-gray-100 rounded-2xl p-6 w-full max-w-4xl">
+        <div class="flex flex-col md:flex-row gap-4">
+            
+            {{-- 1. SEARCH INPUT --}}
+            <div class="w-full md:w-1/3 relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 pointer-events-none">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" id="searchInput" placeholder="Cari nama hewan..." 
+                       class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-xl pl-10 pr-4 py-3 focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none transition placeholder-gray-400">
+            </div>
 
-            <select id="rasSelect" class="w-full sm:w-1/2 border border-gray-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-gray-800 focus:border-gray-800 outline-none transition">
-                <option value="all">Semua Ras</option>
-                @foreach($allRaces as $race)
-                    <option value="{{ strtolower($race) }}">{{ $race }}</option>
-                @endforeach
-            </select>
+            {{-- 2. CUSTOM DROPDOWN: JENIS HEWAN --}}
+            <div class="w-full md:w-1/3 relative group">
+                {{-- Hidden Input to store value for JavaScript --}}
+                <input type="hidden" id="hewanSelect" value="all">
+                
+                {{-- The Visible Button --}}
+                <button type="button" onclick="toggleCustomDropdown('dropdownListType', 'arrowType')"
+                        class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-xl px-4 py-3 flex justify-between items-center focus:ring-2 focus:ring-gray-900 outline-none transition">
+                    <span id="labelType">Semua Jenis</span>
+                    <i id="arrowType" class="fa-solid fa-chevron-down text-xs text-gray-500 transition-transform duration-200"></i>
+                </button>
+
+                {{-- The Dropdown List (Hidden by default) --}}
+                <div id="dropdownListType" class="hidden absolute z-50 mt-2 w-full bg-white border border-gray-100 rounded-xl shadow-xl max-h-60 overflow-y-auto">
+                    <div onclick="selectOption('hewanSelect', 'all', 'Semua Jenis', 'dropdownListType', 'labelType', 'arrowType')" 
+                         class="px-4 py-2.5 hover:bg-gray-50 cursor-pointer text-gray-700 text-sm border-b border-gray-50">
+                        Semua Jenis
+                    </div>
+                    @foreach($groupedAnimals as $type => $animals)
+                        <div onclick="selectOption('hewanSelect', '{{ strtolower($type) }}', '{{ ucfirst($type) }}', 'dropdownListType', 'labelType', 'arrowType')" 
+                             class="px-4 py-2.5 hover:bg-gray-100 cursor-pointer text-gray-700 text-sm">
+                            {{ ucfirst($type) }}
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            {{-- 3. CUSTOM DROPDOWN: RAS --}}
+            <div class="w-full md:w-1/3 relative group">
+                {{-- Hidden Input --}}
+                <input type="hidden" id="rasSelect" value="all">
+                
+                {{-- Visible Button --}}
+                <button type="button" onclick="toggleCustomDropdown('dropdownListRas', 'arrowRas')"
+                        class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-xl px-4 py-3 flex justify-between items-center focus:ring-2 focus:ring-gray-900 outline-none transition">
+                    <span id="labelRas">Semua Ras</span>
+                    <i id="arrowRas" class="fa-solid fa-chevron-down text-xs text-gray-500 transition-transform duration-200"></i>
+                </button>
+
+                {{-- List --}}
+                <div id="dropdownListRas" class="hidden absolute z-50 mt-2 w-full bg-white border border-gray-100 rounded-xl shadow-xl max-h-60 overflow-y-auto">
+                    <div onclick="selectOption('rasSelect', 'all', 'Semua Ras', 'dropdownListRas', 'labelRas', 'arrowRas')" 
+                         class="px-4 py-2.5 hover:bg-gray-50 cursor-pointer text-gray-700 text-sm border-b border-gray-50">
+                        Semua Ras
+                    </div>
+                    @foreach($allRaces as $race)
+                        <div onclick="selectOption('rasSelect', '{{ strtolower($race) }}', '{{ $race }}', 'dropdownListRas', 'labelRas', 'arrowRas')" 
+                             class="px-4 py-2.5 hover:bg-gray-100 cursor-pointer text-gray-700 text-sm">
+                            {{ $race }}
+                        </div>
+                    @endforeach
+                </div>
+            </div>
         </div>
 
-        <div class="flex justify-end mt-4">
-            <button onclick="applyFilter()" class="px-6 py-2.5 bg-gray-900 text-white font-medium rounded-xl hover:bg-black transition shadow-md active:scale-95">
-                Cari Hewan
+        <div class="flex justify-end mt-6">
+            <button onclick="applyFilter()" class="px-8 py-3 bg-gray-900 text-white font-semibold rounded-xl hover:bg-black transition shadow-lg hover:shadow-xl active:scale-95 flex items-center gap-2">
+                <i class="fa-solid fa-filter"></i> Terapkan Filter
             </button>
         </div>
     </div>
@@ -44,13 +95,14 @@
             <div class="flex overflow-x-auto gap-6 px-6 pb-8 scrollbar-hide">
                 @foreach($items as $item)
                     <div class="animal-card min-w-[280px] w-[280px] bg-white shadow-lg hover:shadow-xl border border-gray-100 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1"
-                         data-hewan="{{ strtolower($type) }}"
-                         data-ras="{{ strtolower($item->race) }}">
+                        data-hewan="{{ strtolower($type) }}"
+                        data-ras="{{ strtolower($item->race) }}"
+                        data-nama="{{ strtolower($item->name) }}">
 
                         <div class="relative h-56 w-full">
                             <img src="{{ asset('storage/'.$item->foto) }}" 
-                                 alt="{{ $item->name }}" 
-                                 class="w-full h-full object-cover">
+                                alt="{{ $item->name }}" 
+                                class="w-full h-full object-cover">
 
                             <div class="absolute top-3 right-3 z-10">
                                 @if($item->fk_status == 1)
@@ -92,10 +144,10 @@
                             @if($item->fk_status == 1)
                                 {{-- AVAILABLE --}}
                                 <button class="w-full bg-white border-2 border-gray-900 text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-gray-900 hover:text-white transition-colors duration-300"
-                                   onclick="openModal(this)"
-                                   data-json="{{ json_encode($item) }}"
-                                   data-type="{{ ucfirst($type) }}">
-                                   Lihat Detail
+                                    onclick="openModal(this)"
+                                    data-json="{{ json_encode($item) }}"
+                                    data-type="{{ ucfirst($type) }}">
+                                    Lihat Detail
                                 </button>
 
                             @elseif($item->fk_status == 2)
@@ -222,28 +274,103 @@
         document.getElementById('modalDetail').classList.add('hidden');
     }
 
+    function toggleCustomDropdown(listId, arrowId) {
+        const list = document.getElementById(listId);
+        const arrow = document.getElementById(arrowId);
+        
+        // Close others first (Optional)
+        document.querySelectorAll('[id^="dropdownList"]').forEach(el => {
+            if (el.id !== listId) el.classList.add('hidden');
+        });
+
+        list.classList.toggle('hidden');
+        
+        // Rotate Arrow
+        if (list.classList.contains('hidden')) {
+            arrow.classList.remove('rotate-180');
+        } else {
+            arrow.classList.add('rotate-180');
+        }
+    }
+
+    function selectOption(inputId, value, text, listId, labelId, arrowId) {
+        // 1. Update Hidden Input Value (used by applyFilter)
+        document.getElementById(inputId).value = value;
+        
+        // 2. Update Visual Label
+        document.getElementById(labelId).innerText = text;
+        
+        // 3. Close Dropdown
+        document.getElementById(listId).classList.add('hidden');
+        document.getElementById(arrowId).classList.remove('rotate-180');
+    }
+
+    // Close dropdowns if clicking outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.relative.group')) {
+            document.querySelectorAll('[id^="dropdownList"]').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('[id^="arrow"]').forEach(el => el.classList.remove('rotate-180'));
+        }
+    });
+
     function applyFilter() {
+        // 1. Get Values
+        const searchVal   = document.getElementById('searchInput').value.toLowerCase();
         const selectedType = document.getElementById('hewanSelect').value.toLowerCase();
-        const selectedRas = document.getElementById('rasSelect').value.toLowerCase();
+        const selectedRas  = document.getElementById('rasSelect').value.toLowerCase();
         
         const sections = document.querySelectorAll('.animal-section');
-        const cards = document.querySelectorAll('.animal-card');
+        const cards    = document.querySelectorAll('.animal-card');
 
-        sections.forEach(section => {
-            const sectionType = section.getAttribute('data-type');
-            section.style.display = (selectedType === 'all' || sectionType === selectedType) ? 'block' : 'none';
-        });
+        // 2. Filter Individual Cards
+        let visibleCount = 0; // Track if we found anything
 
         cards.forEach(card => {
+            const cardName = card.getAttribute('data-nama');
             const cardType = card.getAttribute('data-hewan');
-            const cardRas = card.getAttribute('data-ras');
+            const cardRas  = card.getAttribute('data-ras');
             
-            let typeMatch = (selectedType === 'all' || cardType === selectedType);
-            let rasMatch = (selectedRas === 'all' || cardRas === selectedRas);
+            // LOGIC: Check Name AND Type AND Race
+            const nameMatch = cardName.includes(searchVal);
+            const typeMatch = (selectedType === 'all' || cardType === selectedType);
+            const rasMatch  = (selectedRas === 'all'  || cardRas === selectedRas);
 
-            card.style.display = (typeMatch && rasMatch) ? 'block' : 'none';
+            if (nameMatch && typeMatch && rasMatch) {
+                card.style.display = 'block'; 
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        // 3. Hide Empty Sections
+        // If all cards in a "Kucing" section are hidden, hide the "Kucing" header too.
+        sections.forEach(section => {
+            // Check if this section has any visible cards
+            const visibleCardsInSection = section.querySelectorAll('.animal-card[style="display: block;"]');
+            
+            // If we haven't filtered yet (initial load), display block is usually empty string in JS
+            // So we check if ANY card inside is NOT none.
+            let hasVisible = false;
+            const sectionCards = section.querySelectorAll('.animal-card');
+            sectionCards.forEach(c => {
+                if(c.style.display !== 'none') hasVisible = true;
+            });
+
+            if (hasVisible) {
+                section.style.display = 'block';
+            } else {
+                section.style.display = 'none';
+            }
         });
     }
+    
+    // Optional: Allow pressing "Enter" in search box to trigger filter
+    document.getElementById('searchInput').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            applyFilter();
+        }
+    });
 </script>
 
 @endsection
