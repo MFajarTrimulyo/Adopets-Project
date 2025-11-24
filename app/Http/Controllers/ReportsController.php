@@ -6,30 +6,33 @@ use App\Models\AnimalType;
 use App\Models\Report;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class ReportsController extends Controller
 {
-    public function report_data(){
+    public function report_data()
+    {
         // 1. Fetch Active Reports (Waiting/In Progress: IDs 8, 9)
         $activeReports = Report::with(['users', 'animal_types', 'statuses'])
-                            ->whereIn('fk_status', [8, 9])
-                            ->orderBy('reported_at', 'desc')
-                            ->get();
+            ->whereIn('fk_status', [8, 9])
+            ->orderBy('reported_at', 'desc')
+            ->get();
 
         // 2. Fetch History Reports (Resolved: ID 10)
         $historyReports = Report::with(['users', 'animal_types', 'statuses'])
-                            ->where('fk_status', 10)
-                            ->orderBy('reported_at', 'desc')
-                            ->get();
+            ->where('fk_status', 10)
+            ->orderBy('reported_at', 'desc')
+            ->get();
 
         return view('admin_page.report_data.index', compact('activeReports', 'historyReports'));
     }
 
-    public function change_status(Request $request, $id){
+    public function change_status(Request $request, $id)
+    {
         $status_id = $request->input('status_id');
-        
+
         $report = Report::findOrFail($id);
-        
+
         $report->update(['fk_status' => $status_id]);
 
         return redirect()->route('admin.report-data.index')->with('success', 'Status Laporan berhasil diupdate');
@@ -47,11 +50,11 @@ class ReportsController extends Controller
     public function myReports()
     {
         $user = Auth::user();
-        
+
         $reports = $user->reports()
-                        ->with(['animal_types', 'statuses'])
-                        ->orderBy('reported_at', 'desc')
-                        ->get();
+            ->with(['animal_types', 'statuses'])
+            ->orderBy('reported_at', 'desc')
+            ->get();
 
         return view('user_page.laporanku.index', compact('reports'));
     }
@@ -83,5 +86,18 @@ class ReportsController extends Controller
         ]);
 
         return redirect()->route('home')->with('success', 'Laporan berhasil dikirim! Terima kasih atas kepedulian Anda.');
+    }
+
+    public function destroy($id)
+    {
+        $report = Report::findOrFail($id);
+
+        if ($report->photo && Storage::disk('public')->exists('reports/' . $report->photo)) {
+            Storage::disk('public')->delete('reports/' . $report->photo);
+        };
+
+        $report->delete();
+
+        return redirect()->route('laporanku')->with('success', 'Laporan berhasil dihapus.');
     }
 }

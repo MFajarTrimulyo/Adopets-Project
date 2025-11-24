@@ -106,6 +106,7 @@ Route::middleware('hakakses:Admin')->prefix('admin')->group(function (){
 
     // Report Data
     Route::get('/report-data', [ReportsController::class, 'report_data'])->name('admin.report-data.index');
+    Route::delete('/report-data/{id}', [ReportsController::class, 'destroy'])->name('admin.report-data.destroy');
     Route::post('/report-data/change-status/{id}', [ReportsController::class, 'change_status'])->name('admin.report-data.change-status');
 });
 

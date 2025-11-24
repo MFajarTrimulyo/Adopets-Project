@@ -172,7 +172,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-right relative">
                                     {{-- History actions: just delete (no status change buttons here) --}}
                                     <div class="relative inline-block text-left">
-                                        <form action="{{ route('admin.report-data.change-status', ['id' => $report->id_report]) }}" method="post" onsubmit="return confirm('Hapus permanen laporan ini?')">
+                                        <form action="{{ route('admin.report-data.destroy', ['id' => $report->id_report]) }}" method="post" onsubmit="return confirm('Hapus permanen laporan ini?')">
                                             @csrf 
                                             @method('DELETE') {{-- Assuming you added a destroy route --}}
                                             <button type="submit" class="p-2 rounded-lg text-red-400 hover:text-red-700 hover:bg-red-50 transition focus:outline-none">
