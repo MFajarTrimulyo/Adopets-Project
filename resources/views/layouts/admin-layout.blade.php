@@ -103,9 +103,15 @@
 
                 <div class="relative">
                     <button id="profile-toggle" class="flex items-center space-x-2 focus:outline-none hover:bg-gray-50 p-1 pr-2 rounded-full transition border border-transparent hover:border-gray-200">
-                        <img class="w-9 h-9 rounded-full object-cover border border-gray-200" 
-                             src="{{ Auth::user()->photo_profile ? asset('storage/profile/' . Auth::user()->photo_profile) : 'https://ui-avatars.com/api/?name='.urlencode(Auth::user()->name) }}" 
-                             alt="Profile">
+                        @if (Auth::user()->photo_profile == null)
+                            <span class="border border-gray-200 rounded-full w-8 h-8 flex items-center justify-center">
+                                {{ substr(Auth::user()->name, 0, 1) }}
+                            </span>
+                        @else
+                            <img src="{{ asset('storage/profile/' . Auth::user()->photo_profile) }}"
+                            alt="Foto Profil"
+                            class="w-8 h-8 rounded-full object-cover border border-gray-300">
+                        @endif
                         
                         <div class="hidden md:block text-left mr-1">
                             <p class="text-sm font-semibold text-gray-700 leading-none">{{ Auth::user()->name }}</p>

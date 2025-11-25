@@ -152,6 +152,7 @@ $(function() {
         timer: 3000,
         timerProgressBar: true,
         didOpen: (toast) => {
+            toast.onclick = Swal.close;
             toast.onmouseenter = Swal.stopTimer;
             toast.onmouseleave = Swal.resumeTimer;
         }

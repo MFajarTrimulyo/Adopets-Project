@@ -25,13 +25,21 @@ Route::get('/about_us', [UserController::class, 'aboutUs'])->name('about.us');
 
 // Guest Page
 Route::middleware('guest')->group(function(){
-    // LOGIN
+    // Login
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.post');
     
-    // REGISTER
+    // Register
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+
+    // Forgot
+    Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+    Route::post('/forgot-password', [AuthController::class, 'sendResetLinkEmail'])->name('password.email');
+
+    // Reset Passwort
+    Route::get('/reset-password/{token}', [AuthController::class, 'showResetPassword'])->name('password.reset');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
 });
 
 
@@ -40,7 +48,7 @@ Route::middleware('auth')->group(function () {
     
     // Profile
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
     
     // Adopsi
     Route::get('/adopsi/form/{id}', [AdoptionsController::class, 'showForm'])->name('adoption.form');

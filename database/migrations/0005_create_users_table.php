@@ -23,6 +23,7 @@ return new class extends Migration
             $table->text('address')->nullable();
             $table->foreignId('fk_role')->default(3);
             $table->timestamps();
+            $table->rememberToken();
 
             $table->foreign('fk_role')->references('id_role')->on('roles')->onDelete('cascade');
         });
