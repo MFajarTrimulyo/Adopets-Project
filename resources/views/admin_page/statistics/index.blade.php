@@ -22,7 +22,7 @@
     <div class="grid grid-cols-1 gap-6">
 
         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-            <h3 class="text-lg font-medium text-gray-800 mb-4 border-b pb-2">Data Pengguna</h3>
+            <h3 class="text-lg font-medium text-gray-800 mb-4 border-b border-gray-200 pb-2">Data Pengguna</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="flex items-center p-4 bg-blue-50 rounded-lg border border-blue-100">
                     <div class="p-3 rounded-full bg-blue-200 text-blue-700 mr-4">
@@ -47,7 +47,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                <h3 class="text-lg font-medium text-gray-800 mb-4 border-b pb-2">Status Hewan</h3>
+                <h3 class="text-lg font-medium text-gray-800 mb-4 border-b border-gray-200 pb-2">Status Hewan</h3>
                 <div class="space-y-4">
                     <div class="flex justify-between items-center">
                         <span class="text-gray-600">Total Hewan Masuk</span>
@@ -65,7 +65,7 @@
             </div>
 
             <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                <h3 class="text-lg font-medium text-gray-800 mb-4 border-b pb-2">Permintaan Adopsi</h3>
+                <h3 class="text-lg font-medium text-gray-800 mb-4 border-b border-gray-200 pb-2">Permintaan Adopsi</h3>
                 <div class="grid grid-cols-3 gap-2 text-center">
                     <div class="p-3 bg-yellow-50 rounded-lg border border-yellow-100">
                         <p class="text-xs text-yellow-700 mb-1">Menunggu</p>
@@ -84,7 +84,7 @@
         </div>
 
         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-            <h3 class="text-lg font-medium text-gray-800 mb-4 border-b pb-2">Laporan Hewan Liar</h3>
+            <h3 class="text-lg font-medium text-gray-800 mb-4 border-b border-gray-200 pb-2">Laporan Hewan Liar</h3>
             <div class="flex items-center justify-between">
                 <div class="flex items-center">
                     <div class="p-3 rounded-full bg-red-100 text-red-600 mr-4">
