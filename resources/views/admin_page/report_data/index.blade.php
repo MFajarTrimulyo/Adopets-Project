@@ -133,11 +133,11 @@
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-100">
                         @foreach ($historyReports as $report)
-                            <tr class="hover:bg-gray-50 transition-colors duration-200 opacity-90">
+                            <tr class="hover:bg-gray-50 transition-colors duration-200">
                                 {{-- 1. Pelapor --}}
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex flex-col">
-                                        <span class="text-sm font-medium text-gray-900">{{ $report->users->name }}</span>
+                                        <span class="text-sm font-medium text-gray-500">{{ $report->users->name }}</span>
                                         <span class="text-xs text-gray-500">{{ $report->users->email }}</span>
                                     </div>
                                 </td>

@@ -98,16 +98,18 @@
                 <div class="relative">
                     <button id="notification-toggle" class="relative p-2 text-gray-400 hover:text-gray-600 transition rounded-full hover:bg-gray-100 focus:outline-none">
                         
-                        {{-- Counter Badge (Only show if unread count > 0) --}}
                         @if(auth()->user()->unreadNotifications->count() > 0)
-                            <span class="absolute top-2 right-2 inline-flex items-center justify-center p-1 text-red-100 bg-red-500 animate-ping opacity-75 rounded-full h-2 w-2"></span>
-                            <span class="absolute top-2 right-2 inline-flex items-center justify-center p-1 text-red-100 bg-red-500 rounded-full h-2 w-2"></span>
+                            <span class="absolute top-1.5 right-1.5 flex h-3 w-3">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500 border-2 border-white"></span>
+                            </span>
                         @endif
 
                         <i class="fa-regular fa-bell text-xl"></i>
                     </button>
 
-                    <!-- Notification Menu Content -->
+                    <!-- Notification-->
                     <div id="notification-menu" class="absolute top-full right-0 mt-2 w-80 bg-white shadow-xl rounded-xl border border-gray-100 py-2 hidden z-40 origin-top-right transition-all">
                         
                         <div class="px-4 py-3 border-b border-gray-100 flex justify-between items-center bg-gray-50/50 rounded-t-xl">

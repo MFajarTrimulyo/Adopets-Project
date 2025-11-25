@@ -110,6 +110,8 @@ $(function() {
     setupDropdown('#main-menu-toggle', '#main-menu-content', '#main-menu-icon');
     setupDropdown('#profile-toggle', '#profile-menu', '#profile-icon');
 
+    setupDropdown('#notification-toggle', '#notification-menu');
+
     // Action Dropdown (Inside Tables)
     $('.action-dropdown-toggle').on('click', function(e) {
         e.stopPropagation();

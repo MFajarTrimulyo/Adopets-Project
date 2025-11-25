@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminPetugasController;
 use App\Http\Controllers\AdoptionsController;
 use App\Http\Controllers\AnimalsController;
 use App\Http\Controllers\AnimalTypesController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\StatistikController;
 use Illuminate\Support\Facades\Route;
@@ -72,6 +73,9 @@ Route::middleware('auth')->group(function () {
         $request->session()->regenerateToken();
         return redirect('/home');
     })->name('logout');
+
+    // Notification
+    Route::get('/notifications/read/{id}', [NotificationController::class, 'markAsRead'])->name('notifications.read');
 });
 
 Route::middleware(['auth', 'hakakses:Admin,Petugas'])->prefix('manage')->group(function () {
@@ -81,7 +85,7 @@ Route::middleware(['auth', 'hakakses:Admin,Petugas'])->prefix('manage')->group(f
 
     // Animal Type Data
     Route::resource('animal-types', AnimalTypesController::class, [
-        'as' => 'admin' // like 'admin.animal-types.index'
+        'as' => 'admin'
     ]);
 
     // Animal Data

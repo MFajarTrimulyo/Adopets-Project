@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Adoption;
 use App\Models\Animal;
 use App\Models\Status;
+use App\Models\User;
+use App\Notifications\StatusChangeNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 
 class AdoptionsController extends Controller
 {
@@ -30,21 +33,45 @@ class AdoptionsController extends Controller
     public function change_status(Request $request, $id)
     {
         $adoption = Adoption::findOrFail($id);
+        
+        // 1. Update Adoption Status
         $adoption->update(['fk_status' => $request->status_id]);
 
+        // 2. Update Animal Status based on Adoption Status
         $animal = Animal::findOrFail($adoption->fk_animal);
+
+        $statusMessage = '';
+        $icon = 'fa-info-circle';
 
         if ($request->status_id == 6) { // Rejected -> Animal Available
             $animal->update(['fk_status' => 1]);
+            $statusMessage = 'Permohonan adopsi Anda ditolak.';
+            $icon = 'fa-circle-xmark';
         } elseif ($request->status_id == 5) { // Approved -> Animal Adopted
             $animal->update(['fk_status' => 3]);
+            $statusMessage = 'Selamat! Permohonan adopsi Anda disetujui.';
+            $icon = 'fa-circle-check';
         } elseif ($request->status_id == 4) { // Pending -> Animal Pending
             $animal->update(['fk_status' => 2]);
+            $statusMessage = 'Status adopsi kembali ke Pending.';
         } elseif ($request->status_id == 7) { // Completed -> Animal Adopted
              $animal->update(['fk_status' => 3]);
+             $statusMessage = 'Proses adopsi telah selesai.';
+             $icon = 'fa-flag-checkered';
         }
 
-        return redirect()->back()->with('success', 'Status berhasil diperbarui.');
+        // 3. Send Notification to the User
+        $user = User::find($adoption->fk_user_id);
+        if ($user) {
+            $user->notify(new StatusChangeNotification([
+                'title'   => 'Update Status Adopsi',
+                'message' => $statusMessage . ' Hewan: ' . $animal->name,
+                'link'    => route('adopsiku'), // User's adoption history page
+                'icon'    => $icon
+            ]));
+        }
+
+        return redirect()->back()->with('success', 'Status berhasil diperbarui & notifikasi dikirim.');
     }
 
     public function destroy($id)
@@ -113,6 +140,16 @@ class AdoptionsController extends Controller
         $animal->update([
             'fk_status' => 2 // ID 2 = Pending Adoption
         ]);
+
+        // NOTIFY ADMINS / PETUGAS
+        // Assuming Role ID 1 = Admin, 2 = Petugas
+        $admins = User::whereIn('fk_role', [1, 2])->get();
+        Notification::send($admins, new StatusChangeNotification([
+            'title'   => 'Permohonan Adopsi Baru',
+            'message' => 'User ' . $user->name . ' ingin mengadopsi ' . $animal->name,
+            'link'    => route('admin.adoption-data.index'),
+            'icon'    => 'fa-paw'
+        ]));
 
         return redirect()->route('home')->with('success', 'Permohonan adopsi berhasil dikirim! Kami akan menghubungi Anda segera.');
     }
