@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Animal;
+use App\Models\AnimalType;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -14,7 +15,8 @@ class UserController extends Controller
 
     public function aboutUs()
     {
-        return view('about_us');
+        $animal_types = AnimalType::all();
+        return view('about_us', compact('animal_types'));
     }
 
     public function listAnimal()

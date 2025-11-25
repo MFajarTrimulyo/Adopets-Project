@@ -59,10 +59,10 @@
     </p>
 
     <div class="flex justify-center gap-4 px-8">
-      <img src="{{ asset('images/cat1.jpg') }}" class="w-72 h-72 object-cover rounded-lg shadow-md" alt="Kucing 1">
-      <img src="{{ asset('images/cat2.jpg') }}" class="w-72 h-72 object-cover rounded-lg shadow-md" alt="Kucing 2">
-      <img src="{{ asset('images/cat3.jpg') }}" class="w-72 h-72 object-cover rounded-lg shadow-md" alt="Kucing 3">
-    </div>
+      @foreach ($animal_types->take(2) as $type)
+        <img src="{{ asset($type->foto) }}" class="w-72 h-72 object-cover rounded-lg shadow-md" alt="{{ $type->name_type }}">
+      @endforeach
+      </div>
   </section>
 
   <!-- BAGIAN 3: FOUNDER ADOPETS -->
