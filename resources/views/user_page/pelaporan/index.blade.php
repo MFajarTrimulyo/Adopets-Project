@@ -46,6 +46,9 @@
                                     <option value="{{ $type->id_animal_type }}">{{ $type->name_type }}</option>
                                 @endforeach
                             </select>
+                            @error('fk_animal_type')
+                                <span class="text-sm text-red-600">{{ $message }}</span>
+                            @enderror
                             <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-gray-500">
                                 <i class="fa-solid fa-chevron-down text-xs"></i>
                             </div>
@@ -58,6 +61,9 @@
                         <textarea name="information" rows="3" required
                                   class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-xl p-4 focus:ring-2 focus:ring-black outline-none transition resize-none"
                                   placeholder="Contoh: Kucing warna oren, kaki pincang..."></textarea>
+                        @error('information')
+                            <span class="text-sm text-red-600">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     {{-- 3. Upload Foto (MODIFIED) --}}
@@ -86,6 +92,9 @@
                                 </button>
                             </div>
                         </div>
+                        @error('photo')
+                            <span class="text-sm text-red-600">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     {{-- 4. Lokasi --}}
