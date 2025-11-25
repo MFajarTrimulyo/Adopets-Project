@@ -3,171 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - @yield('title')</title>
+    <title>AdoPets - @yield('title')</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    {{-- <script src="{{ asset('js/jquery-3.7.1.min.js') }}"></script> --}}
-
+    
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+        }
+    </style>
 </head>
-<body class="bg-gray-100" 
-        data-success-message="{{ session('success') }}"
-        data-error-message="{{ session('error') }}">
+<body class="bg-gray-100 font-fredoka"
+      data-success-message="{{ session('success') }}"
+      data-error-message="{{ session('error') }}">
+    
     <div class="flex flex-col min-h-screen">
-        <nav class="bg-white shadow-sm p-4 flex items-center justify-between relative z-20 font-fredoka">
-            <!-- Dropdown -->
-            <div class="flex items-center space-x-4">
-                <!-- Logo & Nama -->
+        <nav class="bg-white shadow-sm p-4 flex items-center justify-between relative z-20 no-print">
+            
+            <div class="flex items-center space-x-6">
+                <a href="{{ route('home') }}" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white text-lg shadow-blue-200 shadow-lg">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800 tracking-wide">AdoPets</span>
+                </a>
+
                 <div class="relative">
-                    <button id="dropdown-toggle" class="flex items-center space-x-2 focus:outline-none">
-                        <!-- Logo -->
-                        <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-lg">
-                            A
-                        </div>
-                        
-                        <!-- Nama Website -->
-                        <span class="text-xl font-semibold text-gray-800">AdoPets</span>
-                        
-                        <!-- Ikon Panah Dropdown-->
-                        <i id="dropdown-icon" class="fa-solid fa-chevron-down fa-sm text-gray-500 transition-transform duration-300"></i>
+                    <button id="main-menu-toggle" class="flex items-center space-x-2 px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-600 transition focus:outline-none">
+                        <span class="font-medium text-sm">Menu Utama</span>
+                        <i id="main-menu-icon" class="fa-solid fa-chevron-down fa-xs transition-transform duration-300"></i>
                     </button>
 
-                    <!-- Dropdown Menu -->
-                    <div id="dropdown-menu" class="absolute top-full left-0 mt-2 w-64 bg-white shadow-lg rounded-lg py-2 hidden z-30 transition-transform transi duration-300">
-                        <nav class="flex-1 px-2 py-2 space-y-1">
-                            <!-- Tautan -->
-                            <a href="{{ route('admin.dashboard.index') }}" 
-                                class="flex items-center space-x-3 px-4 py-2 rounded-lg
-                                    {{ request()->routeIs('admin.dashboard.index') 
-                                        ? 'bg-blue-50 text-blue-600 font-semibold' 
-                                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-                                <i class="fa-solid fa-table-cells-large fa-fw"></i>
-                                <span>Dashboard</span>
+                    <div id="main-menu-content" class="absolute top-full left-0 mt-2 w-72 bg-white shadow-xl rounded-xl border border-gray-100 py-2 hidden z-30 transform origin-top-left transition-all">
+                        <div class="px-2 space-y-1">
+                            
+                            <a href="{{ route('dashboard.index') }}" 
+                               class="flex items-center space-x-3 px-4 py-3 rounded-lg group {{ request()->routeIs('dashboard.index') ? 'bg-blue-50 text-blue-600' : 'text-gray-600 hover:bg-gray-50' }}">
+                                <div class="w-8 flex justify-center"><i class="fa-solid fa-table-cells-large {{ request()->routeIs('dashboard.index') ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-600' }}"></i></div>
+                                <span class="font-medium">Dashboard</span>
                             </a>
-                            <a href="{{ route('admin.user-data.index') }}" 
-                                class="flex items-center space-x-3 px-4 py-2 rounded-lg
-                                    {{ request()->routeIs('admin.user-data.*') 
-                                        ? 'bg-blue-50 text-blue-600 font-semibold' 
-                                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-                                <i class="fa-solid fa-users fa-fw"></i>
-                                <span>Data Pengguna</span>
+
+                            <div class="border-t border-gray-100 my-1 mx-4"></div>
+                            <p class="px-4 py-1 text-xs font-semibold text-gray-400 uppercase tracking-wider">Manajemen</p>
+
+                            <a href="{{ route('admin.animal-types.index') }}" 
+                               class="flex items-center space-x-3 px-4 py-2 rounded-lg group {{ request()->routeIs('admin.animal-types.*') ? 'bg-blue-50 text-blue-600' : 'text-gray-600 hover:bg-gray-50' }}">
+                                <div class="w-8 flex justify-center"><i class="fa-solid fa-tags {{ request()->routeIs('admin.animal-types.*') ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-600' }}"></i></div>
+                                <span>Jenis Hewan</span>
                             </a>
-                            <a href="{{ route('admin.animal-type-data.index') }}" 
-                                class="flex items-center space-x-3 px-4 py-2 rounded-lg
-                                    {{ request()->routeIs('admin.animal-type-data.*') 
-                                        ? 'bg-blue-50 text-blue-600 font-semibold' 
-                                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-                                <i class="fa-solid fa-file-lines fa-fw"></i>
-                                <span>Data Jenis Hewan</span>
-                            </a>
+
                             <a href="{{ route('admin.animal-data.index') }}" 
-                                class="flex items-center space-x-3 px-4 py-2 rounded-lg
-                                    {{ request()->routeIs('admin.animal-data.*') 
-                                        ? 'bg-blue-50 text-blue-600 font-semibold' 
-                                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-                                <i class="fa-solid fa-file-lines fa-fw"></i>
+                               class="flex items-center space-x-3 px-4 py-2 rounded-lg group {{ request()->routeIs('admin.animal-data.*') ? 'bg-blue-50 text-blue-600' : 'text-gray-600 hover:bg-gray-50' }}">
+                                <div class="w-8 flex justify-center"><i class="fa-solid fa-dog {{ request()->routeIs('admin.animal-data.*') ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-600' }}"></i></div>
                                 <span>Data Hewan</span>
                             </a>
+
                             <a href="{{ route('admin.adoption-data.index') }}" 
-                                class="flex items-center space-x-3 px-4 py-2 rounded-lg
-                                    {{ request()->routeIs('admin.adoption-data.*') 
-                                        ? 'bg-blue-50 text-blue-600 font-semibold' 
-                                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-                                <i class="fa-solid fa-paw fa-fw"></i>
-                                <span>Data Pengajuan Adopsi</span>
+                               class="flex items-center space-x-3 px-4 py-2 rounded-lg group {{ request()->routeIs('admin.adoption-data.*') ? 'bg-blue-50 text-blue-600' : 'text-gray-600 hover:bg-gray-50' }}">
+                                <div class="w-8 flex justify-center"><i class="fa-solid fa-heart {{ request()->routeIs('admin.adoption-data.*') ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-600' }}"></i></div>
+                                <span>Pengajuan Adopsi</span>
                             </a>
+
                             <a href="{{ route('admin.report-data.index') }}" 
-                                class="flex items-center space-x-3 px-4 py-2 rounded-lg
-                                    {{ request()->routeIs('admin.report-data.*') 
-                                        ? 'bg-blue-50 text-blue-600 font-semibold' 
-                                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-                                <i class="fa-solid fa-chart-bar fa-fw"></i>
-                                <span>Data Laporan Hewan</span>
+                               class="flex items-center space-x-3 px-4 py-2 rounded-lg group {{ request()->routeIs('admin.report-data.*') ? 'bg-blue-50 text-blue-600' : 'text-gray-600 hover:bg-gray-50' }}">
+                                <div class="w-8 flex justify-center"><i class="fa-solid fa-triangle-exclamation {{ request()->routeIs('admin.report-data.*') ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-600' }}"></i></div>
+                                <span>Laporan Hewan Liar</span>
                             </a>
-                        </nav>
+
+                            @if(auth()->user()->fk_role == 1)
+                                <div class="border-t border-gray-100 my-1 mx-4"></div>
+                                <p class="px-4 py-1 text-xs font-semibold text-gray-400 uppercase tracking-wider">Administrator</p>
+
+                                <a href="{{ route('admin.user-data.index') }}" 
+                                   class="flex items-center space-x-3 px-4 py-2 rounded-lg group {{ request()->routeIs('admin.user-data.*') ? 'bg-purple-50 text-purple-600' : 'text-gray-600 hover:bg-gray-50' }}">
+                                    <div class="w-8 flex justify-center"><i class="fa-solid fa-users-gear {{ request()->routeIs('admin.user-data.*') ? 'text-purple-600' : 'text-gray-400 group-hover:text-gray-600' }}"></i></div>
+                                    <span>Manajemen User</span>
+                                </a>
+
+                                <a href="{{ route('admin.statistics.index') }}" 
+                                    class="flex items-center space-x-3 px-4 py-2 rounded-lg group {{ request()->routeIs('admin.statistics.*') ? 'bg-purple-50 text-purple-600' : 'text-gray-600 hover:bg-gray-50' }}">
+                                    <div class="w-8 flex justify-center"><i class="fa-solid fa-chart-pie {{ request()->routeIs('admin.statistics.*') ? 'text-purple-600' : 'text-gray-400 group-hover:text-gray-600' }}"></i></div>
+                                    <span>Laporan Statistik</span>
+                                </a>
+                            @endif
+
+                        </div>
                     </div>
                 </div>
             </div>
 
             <div class="flex items-center space-x-4">
-                <!-- Notifikasi -->
-                <div>
-                    <div class="relative p-1 text-gray-500 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-full">
-                        <span class="absolute top-1.5 right-1 inline-flex items-center justify-center p-1 text-red-100 bg-red-500 animate-ping opacity-75 rounded-full"></span>
-                        <span class="absolute top-1.5 right-1 inline-flex items-center justify-center p-1 text-red-100 bg-red-500 rounded-full"></span>
-                        <i class="fa-regular fa-bell fa-lg"></i>
-                    </div>
-                </div>
+                
+                <button class="relative p-1 text-gray-500 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-full">
+                    <span class="absolute top-1.5 right-1 inline-flex items-center justify-center p-1 text-red-100 bg-red-500 animate-ping opacity-75 rounded-full"></span>
+                    <span class="absolute top-1.5 right-1 inline-flex items-center justify-center p-1 text-red-100 bg-red-500 rounded-full"></span>
+                    <i class="fa-regular fa-bell fa-lg"></i>
+                </button>
 
-                <!-- Profile Dropdown -->
                 <div class="relative">
-                    <button id="profile-toggle" class="flex items-center space-x-2 focus:outline-none">
+                    <button id="profile-toggle" class="flex items-center space-x-2 focus:outline-none hover:bg-gray-50 p-1 pr-2 rounded-full transition border border-transparent hover:border-gray-200">
+                        <img class="w-9 h-9 rounded-full object-cover border border-gray-200" 
+                             src="{{ Auth::user()->photo_profile ? asset('storage/profile/' . Auth::user()->photo_profile) : 'https://ui-avatars.com/api/?name='.urlencode(Auth::user()->name) }}" 
+                             alt="Profile">
                         
-                        <!-- Profile Image -->
-                        <img class="w-8 h-8 rounded-full object-cover" src="{{ Auth::user()->photo_profile
-                                ? asset('storage/profile/' . Auth::user()->photo_profile)
-                                : 'https://placehold.co/40x40/E2E8F0/718096?text=A' }}" alt="Profile picture" onerror="this.src='https://placehold.co/40x40/E2E8F0/718096?text=U'">
+                        <div class="hidden md:block text-left mr-1">
+                            <p class="text-sm font-semibold text-gray-700 leading-none">{{ Auth::user()->name }}</p>
+                            <p class="text-xs text-gray-500 mt-0.5">{{ Auth::user()->role }}</p>
+                        </div>
                         
-                        <!-- Profile Name (optional) -->
-                        <span class="hidden sm:inline text-gray-800 font-medium">{{ Auth::user()->name }}</span>
-                        
-                        <!-- Dropdown Icon -->
-                        <i id="profile-icon" class="fa-solid fa-chevron-down fa-sm text-gray-500 transition-transform duration-300"></i>
+                        {{-- ID MATCHES JS: #profile-icon --}}
+                        <i id="profile-icon" class="fa-solid fa-chevron-down fa-xs text-gray-400 transition-transform duration-300"></i>
                     </button>
 
-                    <!-- Profile Dropdown Menu -->
-                    <div id="profile-menu" class="absolute top-full right-0 mt-2 w-48 bg-white shadow-lg rounded-lg py-2 hidden z-30">
-                        <!-- My Profile -->
-                        <a href="{{ route('profile.edit', Auth::user()->id) }}" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
-                            <i class="fa-solid fa-user fa-fw"></i>
-                            <span>My Profile</span>
-                        </a>
+                    {{-- ID MATCHES JS: #profile-menu --}}
+                    <div id="profile-menu" class="absolute top-full right-0 mt-2 w-56 bg-white shadow-xl rounded-xl border border-gray-100 py-2 hidden z-30 origin-top-right transition-all">
+                        <div class="px-4 py-3 border-b border-gray-100 bg-gray-50/50">
+                            <p class="text-sm font-medium text-gray-900">Signed in as</p>
+                            <p class="text-sm text-gray-500 truncate">{{ Auth::user()->email }}</p>
+                        </div>
 
-                        <div class="border-t border-gray-100 my-1"></div>
-
-                        <!-- Logout -->
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="flex items-center space-x-3 px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg">
-                                <i class="fa-solid fa-right-from-bracket fa-fw"></i>
-                                <span>Logout</span>
-                            </button>
-                        </form>
+                        <div class="p-1">
+                            <a href="{{ route('profile.edit') }}" class="flex items-center space-x-3 px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors">
+                                <i class="fa-regular fa-user w-5"></i>
+                                <span>Edit Profile</span>
+                            </a>
+                            
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="flex w-full items-center space-x-3 px-4 py-2 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 rounded-lg transition-colors">
+                                    <i class="fa-solid fa-arrow-right-from-bracket w-5"></i>
+                                    <span>Logout</span>
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </nav>
 
-        <!--  MAIN CONTENT  -->
-        <main class="flex-1 p-6 px-16">
+        <main class="flex-1 p-6 lg:px-16 w-full max-w-7xl mx-auto">
             @yield('content')
         </main>
 
-        <footer class="p-6 text-center text-sm text-gray-500 border-t border-gray-200">
-            Copyright &copy; {{ date('Y') }} AdoPets. All Rights Reserved.
+        <footer class="p-6 text-center text-sm text-gray-500 border-t border-gray-200 bg-white no-print">
+            Copyright &copy; {{ date('Y') }} <span class="font-medium text-blue-600">AdoPets</span>. All Rights Reserved.
         </footer>
     </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const dropdowns = document.querySelectorAll('.dropdown-container');
-            dropdowns.forEach(container => {
-                const trigger = container.querySelector('.dropdown-trigger');
-                const menu = container.querySelector('.dropdown-menu');
-                
-                trigger.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    document.querySelectorAll('.dropdown-menu').forEach(item => {
-                        if (item !== menu) item.classList.add('hidden');
-                    });
-                    menu.classList.toggle('hidden');
-                });
-            });
-            
-            document.addEventListener('click', function () {
-                document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.add('hidden'));
-            });
-        });
-    </script>
 </body>
 </html>

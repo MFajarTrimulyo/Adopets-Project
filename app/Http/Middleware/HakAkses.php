@@ -13,22 +13,23 @@ class HakAkses
      * Handle an incoming request.
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
-     * @param  mixed  ...$roles
+     * @param  mixed  ...$allowedRoles
      */
-    public function handle(Request $request, Closure $next, ...$roles): Response
+    public function handle(Request $request, Closure $next, ...$allowedRoles): Response
     {
         if (!Auth::check()) {
-            // Jika belum, arahkan ke halaman login
             return redirect()->route('login');
         }
 
-        if (!Auth::user()->roles) {
-            abort(403, 'Role untuk user ini tidak diatur.');
+        $user = Auth::user();
+
+        if (!$user->roles) {
+            abort(403, 'Akses ditolak: User tidak memiliki role yang valid.');
         }
 
-        $userRole = Auth::user()->roles->name_role;
+        $userRoleName = $user->roles->name_role;
 
-        if (in_array($userRole, $roles)) {
+        if (in_array($userRoleName, $allowedRoles)) {
             return $next($request);
         }
 

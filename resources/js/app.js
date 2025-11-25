@@ -12,161 +12,129 @@ $(function() {
     // ==========================================
     // 1. DATATABLES
     // ==========================================
+    
+    // Dashboard Tables 
     if ($('.dashboard-data-tables').length) {
         new DataTable('.dashboard-data-tables', {
             responsive: true,
             info: false,
             lengthChange: false,
-            layout: {
-                topStart: 'search',
-                topEnd: null
-            },
+            searching: false,
             paging: false,
+            order: [],
         });
     }
 
+    // Standard Tables
+    const commonSettings = {
+        responsive: true,
+        language: {
+            search: "Cari:",
+            lengthMenu: "Tampilkan _MENU_ data",
+        }
+    };
+
+    // User Data
     if ($('#user-data-tables').length) {
         new DataTable('#user-data-tables', {
-            responsive: true,
-            language: {
-                emptyTable: "Belum ada data user.",
-                search: "Cari:",
-                lengthMenu: "Tampilkan _MENU_ data",
-                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-            }
+            ...commonSettings,
+            language: { ...commonSettings.language, emptyTable: "Belum ada data user." }
         });
     }
 
+    // Animal Data
     if ($('#animal-data-tables').length) {
         new DataTable('#animal-data-tables', {
-            responsive: true,
-            language: {
-                emptyTable: "Belum ada data hewan.",
-                search: "Cari:",
-                lengthMenu: "Tampilkan _MENU_ data",
-                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-            }
+            ...commonSettings,
+            language: { ...commonSettings.language, emptyTable: "Belum ada data hewan." }
         });
     }
     
+    // Animal Types
     if ($('#animal-type-data-tables').length) {
         new DataTable('#animal-type-data-tables', {
+            ...commonSettings,
             lengthChange: false,
-            responsive: true,
-            language: {
-                emptyTable: "Belum ada data jenis hewan.",
-                search: "Cari:",
-                lengthMenu: "Tampilkan _MENU_ data",
-                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-            }
+            language: { ...commonSettings.language, emptyTable: "Belum ada data jenis hewan." }
         });
     }
 
+    // Adoptions
     if ($('#adoption-data-tables').length) {
         new DataTable('#adoption-data-tables', {
-            responsive: true,
-            // Optional: Customize the empty message here
-            language: {
-                emptyTable: "Tidak ada pengajuan aktif saat ini.",
-                search: "Cari:",
-                lengthMenu: "Tampilkan _MENU_ data",
-                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-            }
+            ...commonSettings,
+            language: { ...commonSettings.language, emptyTable: "Tidak ada pengajuan aktif saat ini." }
         });
     }
     
-    if ($('#history-data-tables').length) {
-        new DataTable('#history-data-tables', {
-            responsive: true,
-            language: {
-                emptyTable: "Belum ada riwayat adopsi.",
-                search: "Cari:",
-                lengthMenu: "Tampilkan _MENU_ data",
-                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-            }
-        });
-    }
-
+    // Reports
     if ($('#report-data-tables').length) {
         new DataTable('#report-data-tables', {
-            responsive: true,
-            language: {
-                emptyTable: "Belum ada data laporan aktif.",
-                search: "Cari:",
-                lengthMenu: "Tampilkan _MENU_ data",
-                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-            }
-        });
-    }
-
-    if ($('#report-history-tables').length) {
-        new DataTable('#report-history-tables', {
-            responsive: true,
-            language: {
-                emptyTable: "Belum ada riwayat Laporan.",
-                search: "Cari:",
-                lengthMenu: "Tampilkan _MENU_ data",
-                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-            }
+            ...commonSettings,
+            language: { ...commonSettings.language, emptyTable: "Belum ada data laporan aktif." }
         });
     }
 
 
     // ==========================================
-    // 2. DROPDOWN
+    // 2. DROPDOWN (UPDATED FOR NEW LAYOUT)
     // ==========================================
-    var $toggleBtn = $('#dropdown-toggle');
-    var $dropdownMenu = $('#dropdown-menu');
-    var $dropdownIcon = $('#dropdown-icon');
+    
+    function setupDropdown(toggleId, menuId, iconId) {
+        const $toggle = $(toggleId);
+        const $menu = $(menuId);
+        const $icon = $(iconId);
 
-    $toggleBtn.on('click', function(e) {
+        if ($toggle.length && $menu.length) {
+            $toggle.on('click', function(e) {
+                e.stopPropagation();
+                const isHidden = $menu.hasClass('hidden');
+
+                // Close other main menus
+                $('[id$="-menu"]').not($menu).addClass('hidden');
+                $('[id$="-icon"]').not($icon).css('transform', 'rotate(0deg)');
+                
+                // Toggle current
+                if (isHidden) {
+                    $menu.removeClass('hidden');
+                    if($icon.length) $icon.css('transform', 'rotate(180deg)');
+                } else {
+                    $menu.addClass('hidden');
+                    if($icon.length) $icon.css('transform', 'rotate(0deg)');
+                }
+            });
+        }
+    }
+
+    // Initialize Dropdowns using New IDs
+    setupDropdown('#main-menu-toggle', '#main-menu-content', '#main-menu-icon');
+    setupDropdown('#profile-toggle', '#profile-menu', '#profile-icon');
+
+    // Action Dropdown (Inside Tables)
+    $('.action-dropdown-toggle').on('click', function(e) {
         e.stopPropagation();
-        $dropdownMenu.toggleClass('hidden');
-        $dropdownIcon.toggleClass('rotate-180');
+        const $currentMenu = $(this).next('.action-dropdown-menu');
+        
+        // Close all other action menus
+        $('.action-dropdown-menu').not($currentMenu).addClass('hidden');
+        
+        // Toggle this one
+        $currentMenu.toggleClass('hidden');
     });
 
-    // Profile Dropdown
-    var $profileToggle = $('#profile-toggle');
-    var $profileMenu = $('#profile-menu');
-    var $profileIcon = $('#profile-icon');
-
-    $profileToggle.on('click', function(e) {
-        e.stopPropagation();
-        $profileMenu.toggleClass('hidden');
-        $profileIcon.toggleClass('rotate-180');
-    });
-
-    // Change Action Dropdown
-    var $actionToggle = $('.action-dropdown-toggle');
-    var $actionMenu = $('.action-dropdown-menu');
-
-
-    $actionToggle.on('click', function(e) {
-        e.stopPropagation();
-        var $menu = $(this).next($actionMenu);
-        $actionMenu.not($menu).addClass('hidden');
-        $menu.toggleClass('hidden');
-    });
-
-    // Menutup Semua Dropdown saat klik di luar
+    // Close All Dropdowns when clicking outside
     $(document).on('click', function() {
-        $dropdownMenu.addClass('hidden');
-        $dropdownIcon.removeClass('rotate-180');
+        $('#main-menu-content').addClass('hidden');
+        $('#main-menu-icon').css('transform', 'rotate(0deg)');
 
-        $profileMenu.addClass('hidden');
-        $profileIcon.removeClass('rotate-180');
+        $('#profile-menu').addClass('hidden');
+        $('#profile-icon').css('transform', 'rotate(0deg)');
 
-        $actionMenu.addClass('hidden');
+        $('.action-dropdown-menu').addClass('hidden');
     });
 
-    // Mencegah Menu Tertutup saat klik di dalam Menu
-    $profileMenu.on('click', function(e) {
-        e.stopPropagation();
-    });
-    $dropdownMenu.on('click', function(e) {
-        e.stopPropagation();
-    });
-    $actionMenu.on('click', function(e) {
+    // Prevent closing when clicking inside the menu
+    $('#main-menu-content, #profile-menu, .action-dropdown-menu').on('click', function(e) {
         e.stopPropagation();
     });
 
@@ -184,7 +152,6 @@ $(function() {
         timer: 3000,
         timerProgressBar: true,
         didOpen: (toast) => {
-            toast.onclick = Swal.close;
             toast.onmouseenter = Swal.stopTimer;
             toast.onmouseleave = Swal.resumeTimer;
         }

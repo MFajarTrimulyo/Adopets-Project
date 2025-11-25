@@ -7,7 +7,7 @@
             <h2 class="text-xl font-medium">Edit Data: {{ $animal_type->name_type }}</h2>
         </div>
         
-        <form action="{{ route('admin.animal-type-data.update', $animal_type->id_animal_type) }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('admin.animal-types.update', $animal_type->id_animal_type) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             
@@ -40,7 +40,7 @@
             </div>
 
             <div class="flex justify-end gap-2 border-t pt-4">
-                <a href="{{ route('admin.animal-type-data.index') }}" class="px-4 py-2 bg-gray-100 text-gray-700 border border-gray-300 rounded hover:bg-gray-200 transition">Batal</a>
+                <a href="{{ route('admin.animal-types.index') }}" class="px-4 py-2 bg-gray-100 text-gray-700 border border-gray-300 rounded hover:bg-gray-200 transition">Batal</a>
                 <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 shadow-sm transition">Update Data</button>
             </div>
         </form>

@@ -3,7 +3,9 @@
 use App\Http\Controllers\AdminPetugasController;
 use App\Http\Controllers\AdoptionsController;
 use App\Http\Controllers\AnimalsController;
+use App\Http\Controllers\AnimalTypesController;
 use App\Http\Controllers\ReportsController;
+use App\Http\Controllers\StatistikController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
@@ -64,49 +66,57 @@ Route::middleware('auth')->group(function () {
     })->name('logout');
 });
 
-// Admin Page
-Route::middleware('hakakses:Admin')->prefix('admin')->group(function (){
-    Route::redirect('/', 'admin/dashboard');
-    Route::get('/dashboard', [AdminPetugasController::class, 'dashboard'])->name('admin.dashboard.index');
+Route::middleware(['auth', 'hakakses:Admin,Petugas'])->prefix('manage')->group(function () {
+    
+    // Dashboard
+    Route::get('/dashboard', [AdminPetugasController::class, 'dashboard'])->name('dashboard.index');
 
-    // User Data
-    Route::get('/user-data', [AdminPetugasController::class, 'user_data'])->name('admin.user-data');
+    // Animal Type Data
+    Route::resource('animal-types', AnimalTypesController::class, [
+        'as' => 'admin' // like 'admin.animal-types.index'
+    ]);
 
     // Animal Data
-    Route::get('/animal-data', [AnimalsController::class, 'animal_data'])->name('admin.animal-data');
+    Route::prefix('animal-data')->name('admin.animal-data.')->group(function() {
+        Route::get('/', [AnimalsController::class, 'index'])->name('index');
+        Route::get('/create', [AnimalsController::class, 'create'])->name('create');
+        Route::post('/', [AnimalsController::class, 'store'])->name('store');
+        Route::get('/{id}/edit', [AnimalsController::class, 'edit'])->name('edit');
+        Route::put('/{id}', [AnimalsController::class, 'update'])->name('update');
+        Route::delete('/{id}', [AnimalsController::class, 'destroy'])->name('destroy');
+        Route::post('/change-status/{id}', [AnimalsController::class, 'change_status'])->name('change-status');
+        
+        // Create from Report
+        Route::get('/create/report/{reportId}', [AnimalsController::class, 'createFromReport'])->name('create-from-report');
+    });
 
     // Adoption Data
-    Route::get('/adoption-data', [AdoptionsController::class, 'adoption_data'])->name('admin.adoption-data');
+    Route::prefix('adoption-data')->name('admin.adoption-data.')->group(function() {
+        Route::get('/', [AdoptionsController::class, 'adoption_data'])->name('index'); // Changed to index for consistency
+        Route::post('/change-status/{id}', [AdoptionsController::class, 'change_status'])->name('change-status');
+        Route::delete('/{id}', [AdoptionsController::class, 'destroy'])->name('destroy');
+    });
+
+    // Report Data
+    Route::prefix('report-data')->name('admin.report-data.')->group(function() {
+        Route::get('/', [ReportsController::class, 'report_data'])->name('index');
+        Route::delete('/{id}', [ReportsController::class, 'destroy'])->name('destroy');
+        Route::post('/change-status/{id}', [ReportsController::class, 'change_status'])->name('change-status');
+    });
+});
+
+
+Route::middleware(['auth', 'hakakses:Admin'])->prefix('admin')->group(function () {
+    
+    // Redirect /admin to the shared dashboard
+    Route::redirect('/', '/manage/dashboard');
+
+    // User Data
     Route::get('/user-data', [AdminPetugasController::class, 'user_data'])->name('admin.user-data.index');
     Route::post('/user-data/change-role/{id}', [AdminPetugasController::class, 'change_role'])->name('admin.user-data.change-role');
 
-    // Animal Types Data
-    Route::get('/animal-types', [App\Http\Controllers\AnimalTypesController::class, 'index'])->name('admin.animal-type-data.index');
-    Route::get('/animal-types/create', [App\Http\Controllers\AnimalTypesController::class, 'create'])->name('admin.animal-type-data.create');
-    Route::post('/animal-types', [App\Http\Controllers\AnimalTypesController::class, 'store'])->name('admin.animal-type-data.store');
-    Route::get('/animal-types/{id}/edit', [App\Http\Controllers\AnimalTypesController::class, 'edit'])->name('admin.animal-type-data.edit');
-    Route::put('/animal-types/{id}', [App\Http\Controllers\AnimalTypesController::class, 'update'])->name('admin.animal-type-data.update');
-    Route::delete('/animal-types/{id}', [App\Http\Controllers\AnimalTypesController::class, 'destroy'])->name('admin.animal-type-data.destroy');
-
-    // Animal Data
-    Route::get('/animal-data', [AnimalsController::class, 'index'])->name('admin.animal-data.index');
-    Route::get('/animal-data/create', [AnimalsController::class, 'create'])->name('admin.animal-data.create');
-    Route::post('/animal-data', [AnimalsController::class, 'store'])->name('admin.animal-data.store');
-    Route::get('/animal-data/{id}/edit', [AnimalsController::class, 'edit'])->name('admin.animal-data.edit');
-    Route::put('/animal-data/{id}', [AnimalsController::class, 'update'])->name('admin.animal-data.update');
-    Route::delete('/animal-data/{id}', [AnimalsController::class, 'destroy'])->name('admin.animal-data.destroy');
-    Route::post('/animal-data/change-status/{id}', [AnimalsController::class, 'change_status'])->name('admin.animal-data.change-status');
-    // Tambah Animal Laporan
-    Route::get('/animal-data/create/report/{reportId}', [App\Http\Controllers\AnimalsController::class, 'createFromReport'])->name('admin.animal-data.create-from-report');
-
-    // Adoption Data
-    Route::get('/adoption-data', [AdoptionsController::class, 'adoption_data'])->name('admin.adoption-data.index');
-    Route::post('/adoption-data/change-status/{id}', [AdoptionsController::class, 'change_status'])->name('admin.adoption-data.change-status');
-    Route::delete('/adoption-data/{id}', [AdoptionsController::class, 'destroy'])->name('admin.adoption-data.destroy');
-
-    // Report Data
-    Route::get('/report-data', [ReportsController::class, 'report_data'])->name('admin.report-data.index');
-    Route::delete('/report-data/{id}', [ReportsController::class, 'destroy'])->name('admin.report-data.destroy');
-    Route::post('/report-data/change-status/{id}', [ReportsController::class, 'change_status'])->name('admin.report-data.change-status');
+    // Statistik dan Print
+    Route::get('/statistics', [StatistikController::class, 'index'])->name('admin.statistics.index');
+    Route::get('/statistics/print', [StatistikController::class, 'print_pdf'])->name('admin.statistics.print');
 });
 

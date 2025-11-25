@@ -22,7 +22,7 @@
                     <p class="text-sm text-gray-500 mt-1">Kelola kategori hewan (Kucing, Anjing, dll).</p>
                 </div>
                 
-                <a href="{{ route('admin.animal-type-data.create') }}" class="flex items-center px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-black transition shadow-lg shadow-gray-900/20 text-sm font-medium">
+                <a href="{{ route('admin.animal-types.create') }}" class="flex items-center px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-black transition shadow-lg shadow-gray-900/20 text-sm font-medium">
                     <i class="fa-solid fa-plus mr-2"></i> Tambah Jenis
                 </a>
             </div>
@@ -82,10 +82,10 @@
                                                 <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Pilihan</p>
                                             </div>
                                             <div class="p-1">
-                                                <a href="{{ route('admin.animal-type-data.edit', $type->id_animal_type) }}" class="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors">
+                                                <a href="{{ route('admin.animal-types.edit', $type->id_animal_type) }}" class="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors">
                                                     <i class="fa-regular fa-pen-to-square w-5 opacity-50 mr-2"></i> Edit
                                                 </a>
-                                                <form action="{{ route('admin.animal-type-data.destroy', $type->id_animal_type) }}" method="POST" onsubmit="return confirm('Hapus data ini?');">
+                                                <form action="{{ route('admin.animal-types.destroy', $type->id_animal_type) }}" method="POST" onsubmit="return confirm('Hapus data ini?');">
                                                     @csrf @method('DELETE')
                                                     <button type="submit" class="flex w-full items-center px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 rounded-lg transition-colors">
                                                         <i class="fa-regular fa-trash-can w-5 opacity-50 mr-2"></i> Hapus

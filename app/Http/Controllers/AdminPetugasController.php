@@ -11,15 +11,33 @@ use Illuminate\Http\Request;
 class AdminPetugasController extends Controller
 {
     public function dashboard(){
-        $userCount = User::all()->count();
-        $petCount = Animal::all()->count();
-        $adoptionCount = Adoption::all()->count();
-        $reportCount = Report::all()->count();
+        // 1. COUNTS (Stats Cards)
+        $userCount = User::where('fk_role', 3)->count(); 
+        $petCount = Animal::count();
+        $adoptionCount = Adoption::whereHas('statuses', function($q){
+            $q->where('name_status', 'Completed'); // Assuming 'Completed' is the finished state
+        })->count();
+        $reportCount = Report::count();
 
-        $adoptions = Adoption::with('users', 'animals', 'statuses')->get()->take(5);
-        $reports = Report::with('animal_types', 'users', 'statuses')->get()->take(5);
+        // 2. RECENT DATA (For Tables - Limit to 5 items)
+        $adoptions = Adoption::with(['users', 'animals', 'statuses'])
+                    ->latest()
+                    ->take(5)
+                    ->get();
 
-        return view('admin_page.dashboard', compact('adoptions', 'reports', 'userCount', 'petCount', 'adoptionCount', 'reportCount'));
+        $reports = Report::with(['users', 'statuses'])
+                ->latest()
+                ->take(5)
+                ->get();
+
+        return view('admin_page.dashboard', compact(
+            'userCount', 
+            'petCount', 
+            'adoptionCount', 
+            'reportCount', 
+            'adoptions', 
+            'reports'
+        ));
     }
 
     public function user_data(){

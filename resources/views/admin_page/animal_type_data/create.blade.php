@@ -5,7 +5,7 @@
     <div class="bg-white p-6 rounded shadow-sm">
         <h2 class="text-xl font-medium mb-4">Form Tambah Hewan</h2>
         
-        <form action="{{ route('admin.animal-type-data.store') }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('admin.animal-types.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -27,7 +27,7 @@
             </div>
 
             <div class="flex justify-end gap-2">
-                <a href="{{ route('admin.animal-type-data.index') }}" class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600">Batal</a>
+                <a href="{{ route('admin.animal-types.index') }}" class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600">Batal</a>
                 <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Simpan</button>
             </div>
         </form>
