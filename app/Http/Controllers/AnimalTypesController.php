@@ -29,7 +29,7 @@ class AnimalTypesController extends Controller
 
         AnimalType::create($validated);
 
-        return redirect()->route('admin.animal-type-data.index')->with('success', 'Data Jenis Hewan berhasil ditambahkan');
+        return redirect()->route('admin.animal-data.index')->with('success', 'Data Jenis Hewan berhasil ditambahkan');
     }
 
     public function edit($id){
@@ -58,7 +58,7 @@ class AnimalTypesController extends Controller
 
         $animal_type->update($validated);
 
-        return redirect()->route('admin.animal-type-data.index')->with('success', 'Data Jenis Hewan berhasil diupdate');
+        return redirect()->route('admin.animal-data.index')->with('success', 'Data Jenis Hewan berhasil diupdate');
     }
 
     public function destroy($id){
