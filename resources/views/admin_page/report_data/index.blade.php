@@ -134,15 +134,19 @@
                     <tbody class="bg-white divide-y divide-gray-100">
                         @foreach ($historyReports as $report)
                             <tr class="hover:bg-gray-50 transition-colors duration-200 opacity-90">
+                                {{-- 1. Pelapor --}}
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex flex-col">
                                         <span class="text-sm font-medium text-gray-900">{{ $report->users->name }}</span>
                                         <span class="text-xs text-gray-500">{{ $report->users->email }}</span>
                                     </div>
                                 </td>
+
+                                {{-- 2. Foto/Lokasi --}}
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center">
                                         <div class="h-10 w-10 rounded bg-gray-100 overflow-hidden mr-3 border border-gray-200 group relative">
+                                            {{-- Use asset storage link --}}
                                             <img src="{{ asset('storage/reports/'.$report->photo) }}" class="h-full w-full object-cover">
                                         </div>
                                         <a href="https://www.google.com/maps/search/?api=1&query={{ $report->location }}" target="_blank" class="text-xs text-blue-600 hover:underline font-medium">
@@ -150,35 +154,57 @@
                                         </a>
                                     </div>
                                 </td>
+
+                                {{-- 3. Tanggal --}}
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
                                     {{ \Carbon\Carbon::parse($report->reported_at)->format('d M Y') }}
                                 </td>
+
+                                {{-- 4. Status --}}
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    @php
-                                        // Only showing Resolved status for history
-                                        $statusConfig = [
-                                            10 => ['bg' => 'bg-green-50 text-green-700 border-green-200', 'icon' => 'fa-check-double'],
-                                        ];
-                                        $current = $statusConfig[$report->statuses->id_status] ?? ['bg' => 'bg-gray-50', 'icon' => 'fa-question'];
-                                    @endphp
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border {{ $current['bg'] }}">
-                                        <i class="fa-solid {{ $current['icon'] }} mr-1.5 opacity-75"></i>
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border bg-green-50 text-green-700 border-green-200">
+                                        <i class="fa-solid fa-check-double mr-1.5 opacity-75"></i>
                                         {{ $report->statuses->name_status }}
                                     </span>
                                 </td>
+
+                                {{-- 5. Keterangan --}}
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">
                                     "{{ Str::limit($report->information, 20) }}"
                                 </td>
+
+                                {{-- 6. Aksi (DROPDOWN MENU ADDED HERE) --}}
                                 <td class="px-6 py-4 whitespace-nowrap text-right relative">
-                                    {{-- History actions: just delete (no status change buttons here) --}}
                                     <div class="relative inline-block text-left">
-                                        <form action="{{ route('admin.report-data.destroy', ['id' => $report->id_report]) }}" method="post" onsubmit="return confirm('Hapus permanen laporan ini?')">
-                                            @csrf 
-                                            @method('DELETE') {{-- Assuming you added a destroy route --}}
-                                            <button type="submit" class="p-2 rounded-lg text-red-400 hover:text-red-700 hover:bg-red-50 transition focus:outline-none">
-                                                <i class="fa-regular fa-trash-can text-lg"></i>
-                                            </button>
-                                        </form>
+                                        
+                                        {{-- Toggle Button --}}
+                                        <button type="button" class="action-dropdown-toggle p-2 rounded-lg text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition focus:outline-none">
+                                            <i class="fa-solid fa-ellipsis text-lg"></i>
+                                        </button>
+
+                                        {{-- Dropdown Menu --}}
+                                        <div class="action-dropdown-menu hidden absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-2xl z-50 border border-gray-100 origin-top-right">
+                                            
+                                            {{-- OPTION 1: PROSES JADI HEWAN --}}
+                                            <a href="{{ route('admin.animal-data.create-from-report', $report->id_report) }}" 
+                                            class="flex w-full items-center px-4 py-2 text-sm text-white bg-green-600 hover:bg-green-700 rounded-t-xl">
+                                                <i class="fa-solid fa-plus-circle pl-2 w-5 mr-3"></i> Buat Data Hewan
+                                            </a>
+                                            
+                                            <div class="border-t border-gray-100 my-1"></div>
+
+                                            {{-- OPTION 2: DELETE PERMANENTLY --}}
+                                            <div class="p-1">
+                                                <form action="{{ route('admin.report-data.destroy', ['id' => $report->id_report]) }}" method="post" onsubmit="return confirm('Hapus permanen laporan ini? Data tidak bisa dikembalikan.')">
+                                                    @csrf 
+                                                    @method('DELETE')
+                                                    <button type="submit" class="flex w-full items-center px-4 py-2 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 rounded-lg transition-colors">
+                                                        <i class="fa-regular fa-trash-can w-5 opacity-50 mr-2"></i> Hapus Permanen
+                                                    </button>
+                                                </form>
+                                            </div>
+
+                                        </div>
                                     </div>
                                 </td>
                             </tr>

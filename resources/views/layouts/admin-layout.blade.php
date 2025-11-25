@@ -14,11 +14,11 @@
         }
     </style>
 </head>
-<body class="bg-gray-100 font-fredoka"
+<body class="bg-gray-100"
       data-success-message="{{ session('success') }}"
       data-error-message="{{ session('error') }}">
     
-    <div class="flex flex-col min-h-screen">
+    <div class="flex flex-col min-h-screen font-fredoka">
         <nav class="bg-white shadow-sm p-4 flex items-center justify-between relative z-20 no-print">
             
             <div class="flex items-center space-x-6">

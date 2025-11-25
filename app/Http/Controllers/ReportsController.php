@@ -32,7 +32,6 @@ class ReportsController extends Controller
         $status_id = $request->input('status_id');
 
         $report = Report::findOrFail($id);
-
         $report->update(['fk_status' => $status_id]);
 
         return redirect()->route('admin.report-data.index')->with('success', 'Status Laporan berhasil diupdate');

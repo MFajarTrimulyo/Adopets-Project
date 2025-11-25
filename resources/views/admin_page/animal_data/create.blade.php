@@ -9,14 +9,14 @@
             @csrf
 
             {{-- Hidden Input to link back to the Report --}}
-            @if(request()->query('report_id') !== null )
+            @if(isset($report))
                 <input type="hidden" name="report_id" value="{{ $report->id_report }}">
             @endif
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700">Nama Hewan</label>
-                    <input type="text" name="name" value="{{ old('name') }}" class="mt-1 block w-full border border-gray-300 rounded-md p-2" required>
+                    <input type="text" name="name" value="{{ old('name') }}"  class="mt-1 block w-full border border-gray-300 rounded-md p-2" required>
                     @error('name')
                     <span class="text-sm text-red-600">{{ $message }}</span>
                     @enderror
@@ -27,7 +27,11 @@
                     <select name="fk_animal_type" class="mt-1 block w-full border border-gray-300 rounded-md p-2">
                         <option selected disabled class="text-gray-400">Pilih Jenis Hewan</option>
                         @foreach($types as $type)
-                        <option value="{{ $type->id_animal_type }}" {{ old('fk_animal_type') == $type->id_animal_type ? 'selected' : '' }}>{{ $type->name_type ?? $type->id_animal_type }}</option>
+                            <option value="{{ $type->id_animal_type }}" 
+                                {{-- Select if it matches old input OR matches report type (if available) --}}
+                                {{ old('fk_animal_type', isset($report) ? $report->fk_animal_type : '') == $type->id_animal_type ? 'selected' : '' }}>
+                                {{ $type->name_type }}
+                            </option>
                         @endforeach
                     </select>
                     @error('fk_animal_type')
@@ -37,7 +41,7 @@
 
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700">Ras</label>
-                    <input type="text" name="race" value="{{ old('race') }}" class="mt-1 block w-full border border-gray-300 rounded-md p-2" required>
+                    <input type="text" name="race" value="{{ old('race', '-')}}" class="mt-1 block w-full border border-gray-300 rounded-md p-2" required>
                     @error('race')
                     <span class="text-sm text-red-600">{{ $message }}</span>
                     @enderror
@@ -45,7 +49,7 @@
 
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700">Umur (contoh: 2 Tahun)</label>
-                    <input type="text" name="age" value="{{ old('age') }}" class="mt-1 block w-full border border-gray-300 rounded-md p-2" required>
+                    <input type="text" name="age" value="{{ old('age', '-') }}" class="mt-1 block w-full border border-gray-300 rounded-md p-2" required>
                     @error('age')
                     <span class="text-sm text-red-600">{{ $message }}</span>
                     @enderror
@@ -66,9 +70,12 @@
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700">Status</label>
                     <select name="fk_status" class="mt-1 block w-full border border-gray-300 rounded-md p-2">
-                        <option selected disabled class="text-gray-400">Pilih Status</option>
+                        <option disabled class="text-gray-400">Pilih Status</option>
                         @foreach($statuses as $status)
-                        <option value="{{ $status->id_status }}" {{ old('fk_status') == $status->id_status ? 'selected' : '' }}>{{ $status->name_status ?? $status->id_status }}</option>
+                            <option value="{{ $status->id_status }}" 
+                                {{ old('fk_status', 1) == $status->id_status ? 'selected' : '' }}>
+                                {{ $status->name_status }}
+                            </option>
                         @endforeach
                     </select>
                     @error('fk_status')
@@ -87,6 +94,17 @@
 
             <div class="mb-6">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Foto Hewan</label>
+                @if(isset($report) && $report->photo)
+                    <div class="flex items-center gap-4 mb-3 p-3 bg-gray-50 rounded border border-gray-200">
+                        <img src="{{ asset('storage/reports/'.$report->photo) }}" class="h-16 w-16 object-cover rounded">
+                        <div>
+                            <p class="text-xs font-semibold text-gray-700">Gunakan Foto dari Laporan?</p>
+                            <p class="text-xs text-gray-500">Biarkan input file kosong jika ingin menggunakan foto ini.</p>
+                            <input type="hidden" name="report_photo" value="{{ $report->photo }}">
+                        </div>
+                    </div>
+                @endif
+                
                 <input
                     type="file"
                     name="foto"
