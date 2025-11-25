@@ -12,13 +12,13 @@ class AdoptionsController extends Controller
 {
     public function adoption_data()
     {
-        // 1. Active: Pending (4) & Approved (5)
+        // 1. ACTIVE ADOPTION
         $activeAdoptions = Adoption::with(['users', 'animals', 'statuses'])
                             ->whereIn('fk_status', [4, 5])
                             ->orderBy('created_at', 'desc')
                             ->get();
 
-        // 2. History: Rejected (6) & Completed (7)
+        // 2. HISTORY ADOPTION
         $historyAdoptions = Adoption::with(['users', 'animals', 'statuses'])
                             ->whereIn('fk_status', [6, 7])
                             ->orderBy('updated_at', 'desc') // Ordered by latest change
@@ -51,10 +51,9 @@ class AdoptionsController extends Controller
     {
         $adoption = Adoption::findOrFail($id);
         
-        // If deleting an active request, release the animal
         if ($adoption->fk_status == 4 || $adoption->fk_status == 5) {
-             $animal = Animal::find($adoption->fk_animal);
-             if($animal) $animal->update(['fk_status' => 1]); 
+            $animal = Animal::find($adoption->fk_animal);
+            if($animal) $animal->update(['fk_status' => 1]); 
         }
 
         $adoption->delete();
@@ -79,14 +78,13 @@ class AdoptionsController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all()); 
-
         $animal = Animal::findOrFail($request->fk_animal);
         
         if ($animal->fk_status != 1) {
             return redirect()->route('home')->with('error', 'Maaf, hewan ini baru saja diambil orang lain.');
         }
 
+        // VALIDATE INPUT
         $request->validate([
             'fk_animal'     => 'required|exists:animals,id_animal',
             'telp_number'   => 'required|numeric',
@@ -96,14 +94,14 @@ class AdoptionsController extends Controller
             'terms'         => 'accepted',
         ]);
 
-        // 2. UPDATE USER DATA
+        // UPDATE USER DATA
         $user = Auth::user();
         $user->update([
             'telp_number' => $request->telp_number,
             'address'     => $request->address,
         ]);
 
-        // 3. CREATE ADOPTION RECORD
+        // CREATE ADOPTION RECORD
         Adoption::create([
             'fk_user_id'    => $user->id_user,
             'fk_animal'     => $request->fk_animal,
@@ -116,7 +114,6 @@ class AdoptionsController extends Controller
             'fk_status' => 2 // ID 2 = Pending Adoption
         ]);
 
-        // 4. REDIRECT
         return redirect()->route('home')->with('success', 'Permohonan adopsi berhasil dikirim! Kami akan menghubungi Anda segera.');
     }
 

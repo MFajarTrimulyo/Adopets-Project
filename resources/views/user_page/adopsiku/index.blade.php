@@ -1,11 +1,8 @@
 @extends('layouts.user-layout')
-
 @section('title', 'Adopsiku - Riwayat Pengajuan')
-
 @section('content')
 
 <div class="max-w-4xl mx-auto my-10 px-4 font-sans">
-
     <div class="flex items-center justify-between mb-8">
         <div>
             <h1 class="text-3xl font-bold text-gray-900">Adopsiku</h1>
@@ -53,7 +50,7 @@
                         </div>
                     </div>
 
-                    {{-- Meta Data --}}
+                    {{-- DATA --}}
                     <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                         <div class="flex items-center text-gray-600">
                             <div class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center mr-3 text-gray-400">

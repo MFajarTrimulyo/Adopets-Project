@@ -22,7 +22,7 @@
 
             <!-- Tombol Kanan -->
             <a href="{{ route('about.us') }}" class="px-6 py-2 rounded-full border text-sm bg-white text-gray-800 transition-colors duration-300">
-                Pelajari Lebih Lanjut
+                Tentang Kami
             </a>
         </div>
     </div>
