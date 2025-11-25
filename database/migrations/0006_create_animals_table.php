@@ -14,13 +14,13 @@ return new class extends Migration
     {
         Schema::create('animals', function (Blueprint $table) {
             $table->char('id_animal', 20)->primary();
-            $table->string('foto');
+            $table->string('foto')->nullable();
             $table->string('name');
             $table->foreignId('fk_animal_type');
             $table->string('race');
             $table->string('age');
             $table->enum('gender', ['jantan', 'betina']);
-            $table->string('description');
+            $table->string('description')->nullable();
             $table->foreignId('fk_status');
             $table->timestamps();
 

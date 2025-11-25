@@ -23,28 +23,54 @@ class AnimalsController extends Controller
     }
 
     public function store(Request $request){
-        $validated = $request->validate([
+        $request->validate([
             'name' => 'required|string|max:255',
-            'foto' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
             'fk_animal_type' => 'required',
             'race' => 'required|string',
             'age' => 'required|string',
             'gender' => 'required|in:jantan,betina',
-            'description' => 'required',
+            'description' => 'max:1000',
             'fk_status' => 'required' ?? 1,
         ]);
 
+        $fotoPath = null;
+
         if ($request->hasFile('foto')) {
-            $path = $request->file('foto')->store('animal_photos', 'public');
-            $validated['foto'] = $path;
+            // Case A: User uploaded a NEW photo
+            $fotoPath = $request->file('foto')->store('animal_photos', 'public');
+        } 
+        elseif ($request->has('report_photo')) {
+            // Case B: User wants to use REPORT photo
+            $reportPhoto = $request->input('report_photo');
+            
+            if (Storage::disk('public')->exists('reports/' . $reportPhoto)) {
+                $newFileName = 'animal_photos/' . 'from_report_' . $reportPhoto;
+                Storage::disk('public')->copy('reports/' . $reportPhoto, $newFileName);
+                $fotoPath = $newFileName;
+            }
         }
 
-        Animal::create($validated);
+        if (!$fotoPath) {
+            return back()->withErrors(['foto' => 'Foto hewan wajib diisi (upload baru atau dari laporan).'])->withInput();
+        }
 
-        if ($request->report_id) {
+        // 3. Create Animal
+        Animal::create([
+            'name' => $request->name,
+            'fk_animal_type' => $request->fk_animal_type,
+            'race' => $request->race,
+            'age' => $request->age,
+            'gender' => $request->gender,
+            'description' => $request->description,
+            'fk_status' => $request->fk_status,
+            'foto' => $fotoPath, // Use the path we determined above
+        ]);
+
+        if ($request->has('report_id')) {
             $report = Report::find($request->report_id);
             if ($report) {
-                $report->update(['fk_status' => 10]); // Mark Report as Resolved
+                $report->update(['fk_status' => 10]); // Mark as Resolved
             }
         }
 
@@ -69,7 +95,7 @@ class AnimalsController extends Controller
             'race' => 'required|string',
             'age' => 'required|string',
             'gender' => 'required|in:jantan,betina',
-            'description' => 'required|max:1000',
+            'description' => 'max:1000',
         ]);
 
         if ($request->hasFile('foto')) {

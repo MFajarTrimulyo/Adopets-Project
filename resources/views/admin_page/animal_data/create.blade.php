@@ -88,7 +88,7 @@
                 <label class="block text-sm font-medium text-gray-700">Deskripsi</label>
                 <textarea name="description" rows="3" class="mt-1 block w-full border border-gray-300 rounded-md p-2">{{ old('description') }}</textarea>
                 @error('description')
-                <span class="text-sm text-red-600">{{ $message }}</span>
+                    <span class="text-sm text-red-600">{{ $message }}</span>
                 @enderror
             </div>
 

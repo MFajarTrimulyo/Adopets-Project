@@ -95,7 +95,7 @@
                                             <div class="border-t border-gray-100 my-1"></div>
                                             <div class="p-1">
                                                 <a href="{{ route('admin.animal-data.edit', $animal->id_animal) }}" class="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 rounded-lg">
-                                                    <i class="fa-regular fa-pen-to-square w-6 opacity-50"></i> Edit
+                                                    <i class="fa-regular fa-pen-to-square pl-1 w-6 opacity-50"></i> Edit
                                                 </a>
                                                 <form action="{{ route('admin.animal-data.destroy', $animal->id_animal) }}" method="POST" onsubmit="return confirm('Hapus data hewan ini?')">
                                                     @csrf @method('DELETE')
