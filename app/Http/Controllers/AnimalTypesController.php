@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AnimalType;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class AnimalTypesController extends Controller
 {
@@ -19,7 +20,12 @@ class AnimalTypesController extends Controller
     public function store(Request $request){
         $validated = $request->validate([
             'name_type' => 'required|string|max:255',
+            'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
+
+        if ($request->hasFile('foto')) {
+            $validated['foto'] = $request->file('foto')->store('animal_types', 'public');
+        }
 
         AnimalType::create($validated);
 
@@ -37,7 +43,18 @@ class AnimalTypesController extends Controller
 
         $validated = $request->validate([
             'name_type' => 'required|string|max:255',
+            'foto'      => 'nullable|image|mimes:jpeg,png,jpg|max:2048'
         ]);
+
+        if ($request->hasFile('foto')) {
+            // 1. Delete old image if exists
+            if ($animal_type->foto && Storage::disk('public')->exists($animal_type->foto)) {
+                Storage::disk('public')->delete($animal_type->foto);
+            }
+            
+            // 2. Store new image
+            $validated['foto'] = $request->file('foto')->store('animal_types', 'public');
+        }
 
         $animal_type->update($validated);
 
@@ -47,6 +64,10 @@ class AnimalTypesController extends Controller
     public function destroy($id){
         $animal_type = AnimalType::findOrFail($id);
 
+        if ($animal_type->foto && Storage::disk('public')->exists($animal_type->foto)) {
+            Storage::disk('public')->delete($animal_type->foto);
+        }
+        
         $animal_type->delete();
         return redirect()->back()->with('success', 'Data Jenis Hewan berhasil dihapus');
     }

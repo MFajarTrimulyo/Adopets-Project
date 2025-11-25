@@ -32,7 +32,7 @@
                     <thead>
                         <tr class="bg-gray-50">
                             <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider rounded-l-lg w-20">No</th>
-                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Jenis</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Foto</th> <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Jenis</th>
                             <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dibuat Pada</th>
                             <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider w-20 rounded-r-lg">Aksi</th>
                         </tr>
@@ -43,6 +43,22 @@
                                 
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                     {{ $loop->iteration }}
+                                </td>
+
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    @if($type->foto)
+                                        @php
+                                            $imagePath = Str::startsWith($type->foto, 'images/') 
+                                                        ? asset($type->foto) 
+                                                        : asset('storage/' . $type->foto);
+                                        @endphp
+
+                                        <img src="{{ $imagePath }}" 
+                                            alt="Foto {{ $type->name_type }}" 
+                                            class="h-12 w-12 object-cover rounded-md border border-gray-200">
+                                    @else
+                                        <span class="text-xs text-gray-400">No Image</span>
+                                    @endif
                                 </td>
 
                                 <td class="px-6 py-4 whitespace-nowrap">
@@ -58,24 +74,18 @@
 
                                 <td class="px-6 py-4 whitespace-nowrap text-right relative">
                                     <div class="relative inline-block text-left">
-                                        
-                                        <button type="button" 
-                                                class="action-dropdown-toggle p-2 rounded-lg text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition focus:outline-none">
+                                        <button type="button" class="action-dropdown-toggle p-2 rounded-lg text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition focus:outline-none">
                                             <i class="fa-solid fa-ellipsis text-lg"></i>
                                         </button>
-
                                         <div class="action-dropdown-menu hidden absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-2xl z-50 border border-gray-100 origin-top-right">
-                                            
                                             <div class="px-4 py-3 border-b border-gray-100 bg-gray-50 rounded-t-xl">
                                                 <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Pilihan</p>
                                             </div>
-                                            
                                             <div class="p-1">
                                                 <a href="{{ route('admin.animal-type-data.edit', $type->id_animal_type) }}" class="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors">
                                                     <i class="fa-regular fa-pen-to-square w-5 opacity-50 mr-2"></i> Edit
                                                 </a>
-                                                
-                                                <form action="{{ route('admin.animal-type-data.destroy', $type->id_animal_type) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus jenis hewan ini? Semua hewan dengan jenis ini mungkin akan terpengaruh.');">
+                                                <form action="{{ route('admin.animal-type-data.destroy', $type->id_animal_type) }}" method="POST" onsubmit="return confirm('Hapus data ini?');">
                                                     @csrf @method('DELETE')
                                                     <button type="submit" class="flex w-full items-center px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 rounded-lg transition-colors">
                                                         <i class="fa-regular fa-trash-can w-5 opacity-50 mr-2"></i> Hapus

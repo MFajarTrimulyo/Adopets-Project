@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('animal_types', function (Blueprint $table) {
             $table->id('id_animal_type');
+            $table->string('foto')->nullable();
             $table->string('name_type');
             $table->timestamps();
         });

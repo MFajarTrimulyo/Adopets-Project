@@ -16,9 +16,22 @@ class AnimalTypeSeeder extends Seeder
     {
         $now = Carbon::now();
         DB::table('animal_types')->insert([
-            ['name_type' => 'Kucing', 'created_at' => $now, 'updated_at' => $now],
-            ['name_type' => 'Anjing', 'created_at' => $now, 'updated_at' => $now],
-            ['name_type' => 'Lainnya', 'created_at' => $now, 'updated_at' => $now],
+            [
+                'foto' => 'images/kucing-kategori.jpg', 
+                'name_type' => 'Kucing', 
+                'created_at' => $now, 
+                'updated_at' => $now
+            ],
+            [
+                'foto' => 'images/anjing-kategori.jpg', 
+                'name_type' => 'Anjing', 
+                'created_at' => $now, 
+                'updated_at' => $now],
+            [
+                'foto' => null, 
+                'name_type' => 'Lainnya', 
+                'created_at' => $now, 
+                'updated_at' => $now],
         ]);
     }
 }

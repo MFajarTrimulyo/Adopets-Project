@@ -19,6 +19,24 @@
                         <span class="text-sm text-red-600">{{ $message }}</span>
                     @enderror
                 </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Foto / Ikon</label>
+                    
+                    @if($animal_type->foto)
+                        <div class="mb-2">
+                            <span class="text-xs text-gray-500 block mb-1">Saat ini:</span>
+                            <img src="{{ asset('storage/' . $animal_type->foto) }}" alt="Current Image" class="h-20 w-20 object-cover rounded border border-gray-300">
+                        </div>
+                    @endif
+
+                    <input type="file" name="foto" class="w-full border border-gray-300 rounded-md p-2 bg-white text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                    <p class="text-xs text-gray-500 mt-1">Kosongkan jika tidak ingin mengubah foto.</p>
+                    
+                    @error('foto')
+                        <span class="text-sm text-red-600">{{ $message }}</span>
+                    @enderror
+                </div>
             </div>
 
             <div class="flex justify-end gap-2 border-t pt-4">
